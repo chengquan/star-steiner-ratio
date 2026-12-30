@@ -1,0 +1,810 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{amssymb,mathtools,graphicx,booktabs,array,xcolor,microtype,enumitem}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\AuthorNames}{Quan Cheng}
+\newcommand{\AuthorAddresses}{Independent researcher}
+\newcommand{\AIText}{AI tools (Claude, Anthropic) were used to find the results of this paper, to develop the proofs, to write and run the programs, and to draft the text. The author takes full responsibility for the content.}
+\newcommand{\PDFAuthors}{Quan Cheng}
+\hypersetup{pdftitle={The star Steiner ratio of the plane is 4/pi},pdfauthor={\PDFAuthors}}
+\newcommand{\doi}[1]{\href{https://doi.org/\detokenize{#1}}{doi:#1}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem*{remark}{Remark}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\um}{u_*}
+\newcommand{\su}{\hat u_1}
+\newcommand{\ssi}{\hat\sigma_1}
+\newcommand{\hs}{h_*}
+\newcommand{\Sup}{\operatorname{Sup}}
+\newcommand{\Dbl}{\operatorname{Dbl}}
+\newcommand{\RR}{\operatorname{Re}}
+\newcommand{\ceq}{\coloneqq}
+\newcommand{\erra}{\operatorname{err}_1}
+\newcommand{\errb}{\operatorname{err}_2}
+\newcommand{\errs}{\operatorname{err}_*}
+\setlist[enumerate]{leftmargin=2.2em}
+\setlist[itemize]{leftmargin=1.6em}
+\allowdisplaybreaks
+\raggedbottom
+
+\title{The star Steiner ratio of the plane is $4/\pi$}
+\author{\AuthorNames}
+\address{\AuthorAddresses}
+\email{ivin.chengquan@gmail.com}
+\subjclass[2020]{Primary 51M16; Secondary 90B85, 68U05}
+\keywords{Star Steiner ratio, geometric median, Fermat--Weber point, medoid, Fermat--Torricelli ratio, inversion, positive definite functions}
+
+\begin{document}
+\begin{abstract}
+Finitely many weighted sites in the plane are joined to one hub, and the cost of the hub is the weighted sum of its distances to the sites. How much more expensive can the best site be than the best hub in the plane? This paper proves that some site always costs less than $4/\pi=1.2732\ldots$ times the optimum. The constant is the limit for sites spread evenly on a circle, so it cannot be lowered. This settles a conjecture of Fekete and Meijer from 2000, who proved the bound $\sqrt2$. A stronger conjecture on the exact value for each number $n$ of sites stays open for $n\ge4$. If the optimal hub is not a site and a site is drawn with probability proportional to its weight divided by the cube of its distance from this hub, the mean cost is at most $1.2733$ times the optimum. No rule with a fixed function of the distance reaches $4/\pi$ for all sets. The proof uses an inversion, positive definite functions, and, for sites close to a circle, weights that depend on the neighbours of a site. It is computer-assisted: finitely many explicit numerical inequalities are verified with rigorous error bounds by separate programs.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The problem}
+Let $p_1,\dots,p_n$ be distinct points of the plane, called \emph{sites}, with weights $m_1,\dots,m_n>0$, where $n\ge2$. The \emph{cost} of a point $y$ is
+\[
+ C(y)=\sum_{i=1}^n m_i\,|p_i-y| ,\qquad\text{and}\qquad R=\min_{y\in\mathbb R^2}C(y)>0 .
+\]
+A point $o$ with $C(o)=R$ is a \emph{best hub}. It is also known as the Fermat--Weber point or geometric median. The star with centre $y$ consists of the segments from $y$ to all sites. If the centre has to be a site, the best cost is $\min_iC(p_i)$, and the site that attains it is called a medoid in the clustering literature. The \emph{star Steiner ratio} of the plane is the supremum of $\min_iC(p_i)/R$ over all finite sets of sites. It is also called the \emph{Fermat--Torricelli ratio}~\cite{IKL26}. If points are repeated, merge equal points and add their weights. This changes neither the costs nor the ratio, so the sites may be assumed to be distinct. A weight can be read as the multiplicity of a site, and real weights are limits of rational ones, so it does not matter for the supremum whether weights are allowed. The star Steiner ratio is not the Steiner ratio of Gilbert and Pollak, which compares shortest trees.
+
+For the regular $n$-gon with equal weights and radius $1$ the best hub is the centre, with cost $n$. A corner has the cost $\sum_{j=1}^{n-1}2\sin(\pi j/n)=2\cot(\pi/2n)$. So the ratio is
+\begin{equation}\label{eq:ngon}
+ \frac2n\cot\frac{\pi}{2n}\;\nearrow\;\frac4\pi=1.27323954\ldots\qquad(n\to\infty).
+\end{equation}
+Fekete and Meijer~\cite{FM00} introduced the problem, proved the upper bound $\sqrt2$ and conjectured that $4/\pi$ is the exact value for the plane. A stronger conjecture of Dumitrescu, T\'oth and Xu~\cite{DTX09}, repeated in~\cite{IKL26}, says that~\eqref{eq:ngon} is the largest ratio for each number $n$ of sites. Dumitrescu, T\'oth and Xu~\cite{DTX09} describe the plane as the most interesting dimension, because the gap between the known bounds is largest there.
+
+\subsection{Results}
+Throughout, $c\ceq4/\pi$.
+\begin{theorem}\label{thm:main}
+For every finite set of at least two sites in the plane and all positive weights there is a site $p_i$ with
+\[
+ C(p_i)<\frac4\pi\,R .
+\]
+\end{theorem}
+By~\eqref{eq:ngon} the constant cannot be lowered. So the star Steiner ratio of the plane is $4/\pi$, and it is not attained. This settles the conjecture of Fekete and Meijer on the constant. The stronger conjecture for each number $n$ of sites is open for $n\ge4$. For $n=2$ the ratio is $1$. For $n=3$ it is settled by Zhang~\cite{Zha26b}, whose argument bounds the ratio for all weighted triangles; and if three sites lie on a line, one of them is a best hub.
+
+The theorem does not say how to find the site without comparing all of them. The next result gives one explicit rule that is almost as good.
+\begin{theorem}\label{thm:cube}
+Let $o$ be any best hub that is not a site. Draw a site at random, where $p_i$ has probability proportional to $m_i/|p_i-o|^3$. Then the mean of $C$ at the drawn site is at most $1.2733\,R$.
+\end{theorem}
+If the best hub is a site, no rule is needed. The bound $1.2733$ is $0.00006$ above $4/\pi$, so this theorem alone does not give Theorem~\ref{thm:main}. A rule that depends only on the distance from the hub cannot close this small gap:
+\begin{theorem}\label{thm:norule}
+Let $f:(0,\infty)\to(0,\infty)$ be a function that is fixed once for all sets. Then there is a finite set of sites, with a best hub $o$ that is not a site, for which the draw with probabilities proportional to $m_if(|p_i-o|)$ has a mean cost larger than $\frac4\pi R$.
+\end{theorem}
+The theorem does not cover rules in which the distance is first divided by a quantity that depends on the set, such as the mean distance from the hub. For the rule of Theorem~\ref{thm:cube} itself, two dense concentric rings with the ratio $\e^{0.0073}$ of the radii exceed $4/\pi$ by about $2\cdot10^{-6}$. This is why the proof of Theorem~\ref{thm:main} needs a second part.
+
+There is a direct consequence for matchings. For an even number of points, repetitions allowed, let $L_{\mathrm S}$ be the length of a shortest star centred at one of the points and $L_{\mathrm M}$ the length of a longest perfect matching.
+\begin{corollary}\label{cor:match}
+For every even number of points in the plane, not all equal, $L_{\mathrm S}<\dfrac{8}{\pi\sqrt3}\,L_{\mathrm M}$, where $8/(\pi\sqrt3)=1.4702\ldots$
+\end{corollary}
+\begin{proof}
+Fekete and Meijer~\cite[Theorem~1]{FM00} proved $R\le\frac2{\sqrt3}L_{\mathrm M}$ for the length $R$ of the shortest star with a free centre. If the points are not all equal, Theorem~\ref{thm:main} with the multiplicities as weights gives $L_{\mathrm S}<\frac4\pi R$.
+\end{proof}
+The earlier upper bound in print is stated as $1.5739$~\cite{DTX09}. It uses the constant $1.3631$; with $1.3385$ of~\cite{IKL26} it becomes $1.5456$, and with $1.2865$ of~\cite{Zha26a} it becomes $1.4855\ldots$. The best lower bound is $4/3$, for three equal groups of points at the corners of an equilateral triangle~\cite{FM00}.
+
+\subsection{History}
+Table~\ref{tab:hist} lists the upper bounds for the plane.
+\begin{table}[t]
+\caption{Upper bounds for the star Steiner ratio of the plane. The lower bound $4/\pi$ and the conjecture are from~\cite{FM00}; the text~\cite{FM99} is its preliminary version.}\label{tab:hist}
+\small
+\begin{tabular}{@{}llp{0.58\textwidth}@{}}
+\toprule
+year & bound & source and scope\\
+\midrule
+1999/2000 & $\sqrt2=1.4142\ldots$ & Fekete, Meijer~\cite{FM99,FM00}; holds in every dimension~\cite{DTX09}\\
+2008 & $1.3999$ & Dumitrescu, T\'oth~\cite{DT08}, as quoted in~\cite{DTX08}\\
+2009 & $1.3631$ & Dumitrescu, T\'oth, Xu~\cite{DTX08,DTX09}; for equal weights also the sharp value $\frac2n\cot\frac\pi{2n}$ for every $n$ if all sites lie on a circle around the best hub, or in $n$ evenly spaced directions from it~\cite[Cor.~3, 4]{DTX09}\\
+2014 & $1.3546$ & Ismailescu, Park~\cite{IP14}, as quoted in~\cite{IKL26}\\
+Oct.\ 2026 & $1.3385$ & Ismailescu, Kim, Lee~\cite{IKL26}\\
+Nov.\ 2026 & $1.2865$ & Zhang~\cite{Zha26a}, appendix, called there ``not a resolution of the planar $4/\pi$ conjecture''\\
+Nov.\ 2026 & $\frac2n\cot\frac\pi{2n}$ & Zhang~\cite{Zha26b}; any weights, sites on one circle, any position of the hub, sharp for every $n$\\
+& $4/\pi$ & Theorem~\ref{thm:main}; all sets\\
+\bottomrule
+\end{tabular}
+\end{table}
+A competition abstract by Jung~\cite{Jung} announces the bound $4/3$, without a proof. In dimension $d\ge3$ the exact value is the mean distance of two independent uniform points of the unit sphere, for example $4/3$ for $d=3$. This was conjectured in~\cite{FM00} for $d=3$ and in~\cite{DTX08,DTX09} for all $d$, and it is a theorem of Zhang~\cite{Zha26a}, posted on 19 November 2026. Zhang's proof draws a site with probability proportional to $m_i/|p_i-o|$. The proof needs that a certain derivative is nonnegative. This holds for $d\ge3$, but for $d=2$ the derivative is $-\infty$, and in the plane the argument gives only $1.2865$. Theorem~\ref{thm:main} covers the missing dimension. Section~\ref{sec:related} compares the methods.
+
+\subsection{The idea of the proof}\label{sec:idea}
+\begin{figure}[t]
+\centering\includegraphics[width=0.98\textwidth]{figs/idea.pdf}
+\caption{The idea. Left: every site $p$ (dots) is replaced by its mirror point $X=p/|p|^2$ (squares) in the unit circle around the best hub $o$. Middle: a steep power rule settles all sets except thin rings of mirror points. The figure exaggerates the width, which is about $0.0004$ of the radius. Right: a mirror point $Y$ that lies further out than its neighbours (its site is closer to the hub) gets a larger weight, and one that lies further in gets a smaller weight.}\label{fig:idea}
+\end{figure}
+\emph{Step 1: inversion.} This step was used in the same way by Zhang~\cite{Zha26b} for sites on one circle. Put the best hub at $0$ and replace $p_i$ by $X_i=p_i/|p_i|^2$ (Figure~\ref{fig:idea}, left). Then ``site $i$ costs at most $cR$'' becomes ``the mean distance from $X_i$ to all mirror points is at most $c$ times $|X_i|$'', where the mean is taken with the weights $q_i=m_i|p_i|$. The optimality of the hub becomes a balance condition for the mirror points.
+
+\emph{Step 2: a steep rule.} The distance of two mirror points splits into a part that depends only on their lengths and into angular waves $\cos k(\theta-\theta')$. Take the mean over all sites with probabilities proportional to $m_i/|p_i|^{1+g}$. For $g=2$ the waves with $k\ge2$ can only lower the cost: their coefficients are positive definite functions, because a certain phase of Gamma functions never exceeds a right angle. The wave with $k=1$ is held by the balance condition. What remains is an inequality for one function of one variable. This gives Theorem~\ref{thm:cube}.
+
+\emph{Step 3: only thin rings remain.} With $g=3.8$ and a little help for the waves $k=1,2$, the same argument says more. If no site were cheaper than $cR$, nearly all the weight would lie in a ring of relative width about $4\cdot10^{-4}$, spread very evenly in angle.
+
+\emph{Step 4: weights that see the neighbours.} For such rings the cost of a rule based on the distance alone contains a term of the form $u^2\ln(1/u)$ with the wrong sign, where $u$ is the relative width. This term defeats all rules of Theorem~\ref{thm:norule}. It comes from pairs of sites that are close in angle and differ in length. So a site gets more weight if it lies closer to the hub than its neighbours in angle (Figure~\ref{fig:idea}, right). This cancels the bad term. All other terms are quadratic, and they have the right sign.
+
+The one-variable inequalities in Steps 2 to 4 are proved by a computer with rigorous error bounds. Section~\ref{sec:computer} lists them.
+
+\section{Inversion and angular waves}\label{sec:prep}
+
+Choose any best hub $o$. It need not be unique: for sites on a line there can be a whole segment of best hubs, and then some site is one of them. If $o$ is a site, the ratio is $1$ and there is nothing to prove. Otherwise let $o=0$. Only the following property of $o$ is used in the proof. The gradient of $C$ vanishes at $0$:
+\begin{equation}\label{eq:grad}
+ \sum_i m_i\,p_i/|p_i|=0 .
+\end{equation}
+
+\subsection{Mirror points}
+Identify the plane with $\mathbb C$ and let $\theta_i$ be the angle of $p_i$. Put
+\[
+ X_i=\frac{p_i}{|p_i|^2},\qquad \rho_i=|X_i|=\frac1{|p_i|},\qquad t_i=\ln\rho_i,\qquad q_i=m_i|p_i| .
+\]
+Sums over sites are written as integrals: $q$ is the measure with mass $q_i$ at $X_i$, and $\rho_X$, $t_X$, $\theta_X$ belong to the point $X$. From $|p_i-p_j|=|X_i-X_j|/(\rho_i\rho_j)$ it follows that
+\[
+ C(p_i)=\frac{\Phi(X_i)}{\rho_i},\qquad \Phi(Y)=\int|X-Y|\dd q(X),\qquad R=q(\text{all}).
+\]
+Hence $C(p_i)<cR$ if and only if $\delta(X_i)<0$, where
+\begin{equation}\label{eq:delta}
+ \delta(Y)\ceq\Phi(Y)-c\,\rho_Y\,q(\text{all}) .
+\end{equation}
+Condition~\eqref{eq:grad} becomes
+\begin{equation}\label{eq:hub}
+ \int\rho\,\e^{\ii\theta}\dd q=0 .
+\end{equation}
+Nothing changes, up to constant factors, if all $\rho_i$ or all $q_i$ are multiplied by the same positive number. This freedom is used several times.
+
+\subsection{Angular series}
+Let $a_n=(-\frac12)_n/n!$, so that $(1-z)^{1/2}=\sum_na_nz^n$. Here $a_0=1$, $a_n<0$ for $n\ge1$, and $\sum|a_n|=2$. Since $|1-s\e^{\ii\phi}|=|(1-s\e^{\ii\phi})^{1/2}|^2$, for $0\le s\le1$
+\begin{gather}
+ |1-s\e^{\ii\phi}|=E(s)-\sum_{k\ge1}b_k(s)\cos k\phi,\qquad E(s)=\sum_{n\ge0}a_n^2s^{2n},\label{eq:series}\\
+ b_k(s)=\sum_{n\ge0}c_{k,n}s^{k+2n},\qquad c_{k,n}=-2a_na_{n+k}.\notag
+\end{gather}
+So $c_{k,0}>0>c_{k,n}$ for $n\ge1$. Moreover $\sum_{k,n}|c_{k,n}|\le2\bigl(\sum|a_n|\bigr)^2=8$, so all series below converge absolutely, and only finitely many pairs of sites occur. The function $E$ is increasing with $E(0)=1$ and $E(1)=c$. For $s=1$,
+\begin{equation}\label{eq:N}
+ N(\phi)\ceq2\Bigl|\sin\frac\phi2\Bigr|=c-\sum_{k\ge1}d_k\cos k\phi,\qquad d_k=b_k(1)=\frac{8/\pi}{4k^2-1},\qquad\sum_kd_k=c .
+\end{equation}
+In particular $d_1=0.8488\ldots$. For two mirror points with $t=\ln(\rho/\rho')$ let
+\[
+ B_k(t)\ceq b_k(\e^{-|t|})\,\e^{|t|/2} .
+\]
+Then
+\begin{equation}\label{eq:pair}
+ |X-X'|=\sqrt{\rho\rho'}\Bigl[E(\e^{-|t|})\e^{|t|/2}-\sum_{k\ge1}B_k(t)\cos k(\theta-\theta')\Bigr].
+\end{equation}
+
+A continuous even function $K$ on $\mathbb R$ is \emph{positive definite} if $\sum_{i,j}K(t_i-t_j)z_i\bar z_j\ge0$ for all finite lists. If $K$ is integrable and its transform $\int\e^{\ii wt}K(t)\dd t$ is integrable and nonnegative, then $K$ is positive definite. If $K$ is positive definite and $\xi$ is a measure with finitely many atoms, then $\iint K(t-t')\cos k(\theta-\theta')\dd\xi\dd\xi'\ge0$. Indeed, take $z_i=\xi_i\e^{\ii k\theta_i}$.
+
+\section{Two lemmas on Gamma functions}\label{sec:gamma}
+
+The transforms of $B_k(t)\cosh(pt)$ have a closed form. Let $Q(z)\ceq\Gamma(z)/\Gamma(z+\frac32)$. For $k\ge1$ and $p\ge0$ put
+\begin{gather*}
+ L^\mp_n=k-\tfrac12+2n\mp p,\qquad x_1=\tfrac12\bigl(k-\tfrac12-p\bigr),\qquad x_2=\tfrac12\bigl(k-\tfrac12+p\bigr),\qquad y=\tfrac w2,\\
+ T_k(w)=\sum_{n\ge0}c_{k,n}\Bigl[\frac{L_n^-}{(L_n^-)^2+w^2}+\frac{L_n^+}{(L_n^+)^2+w^2}\Bigr].
+\end{gather*}
+
+\begin{lemma}\label{lem:gamma}
+Let $w\ne0$. Then
+\[
+ T_k(w)=\tfrac14\RR\bigl[Q(x_1+\ii y)\,Q(x_2-\ii y)\bigr],
+\]
+and $T_k$ is the transform of the following continuous integrable function $K$:
+\begin{align*}
+ K(t)&=B_k(t)\cosh(pt) &&\text{if }p<k-\tfrac12,\\
+ K(t)&=B_k(t)\cosh(pt)-\tfrac12c_{k,0} &&\text{if }p=k-\tfrac12,\\
+ K(t)&=B_k(t)\cosh(pt)-c_{k,0}\cosh\bigl((p-k+\tfrac12)t\bigr) &&\text{if }k-\tfrac12<p<k+\tfrac32 .
+\end{align*}
+Since $T_k(w)=O(|w|^{-3})$, the function $K$ is positive definite if $T_k\ge0$.
+\end{lemma}
+\begin{proof}
+Let first $p=0$ and write $L_n=k-\frac12+2n$. Consider the two even meromorphic functions
+\[
+ f(s)=\sum_nc_{k,n}\Bigl[\frac1{L_n-s}+\frac1{L_n+s}\Bigr],\qquad
+ f_*(s)=\tfrac14\,Q\Bigl(\frac{L_0+s}2\Bigr)Q\Bigl(\frac{L_0-s}2\Bigr).
+\]
+At $s=\ii w$ the function $f$ equals $T_k(w)$. Near $s=L_n$ the factor $\Gamma(\frac{L_0-s}2)$ behaves like $\frac{2(-1)^n}{n!\,(L_n-s)}$, so
+\[
+ f_*(s)\sim\frac{(-1)^n}{2\,n!}\cdot\frac{\Gamma(k+n-\frac12)}{(k+n)!\;\Gamma(\frac32-n)}\cdot\frac1{L_n-s} .
+\]
+By the reflection formula $\Gamma(\frac32-n)\Gamma(n-\frac12)=-(-1)^n\pi$, and $a_n=-\Gamma(n-\frac12)/(2\sqrt\pi\,n!)$. So the coefficient is
+\[
+ -\frac{\Gamma(n-\frac12)\,\Gamma(k+n-\frac12)}{2\pi\,n!\,(k+n)!}=-2a_na_{n+k}=c_{k,n} .
+\]
+Hence $f$ and $f_*$ have the same poles with the same residues. On the circles $|s|=L_0+2m+1$ both tend to $0$ as $m\to\infty$: $f$ because $|c_{k,n}|=O(n^{-3})$ and all poles have distance at least $1$; $f_*$ because $|Q(v)|=O(|v|^{-3/2})$ on these circles. For $\RR v\ge0$ this is Stirling's formula. For $\RR v<0$ the reflection formula gives $Q(v)=Q(-\frac12-v)\,\sin\bigl(\pi(v+\frac32)\bigr)/\sin(\pi v)$, and the quotient of the sines is bounded at a fixed distance from the integers. So $f-f_*$ is entire and tends to $0$ on large circles, and $f=f_*$.
+
+For general $p$, $T_k(w)=\frac12\bigl[f(s+p)+f(s-p)\bigr]$ with $s=\ii w$. The two values $f_*(s\pm p)$ are complex conjugates of each other, and this is the formula. For the meaning of $T_k$, the term $n$ of $B_k(t)\cosh(pt)$ is $\frac12c_{k,n}(\e^{-L_n^-|t|}+\e^{-L_n^+|t|})$. If $L_n^->0$, its transform is the term $n$ of $T_k$. If $L_0^-=-r<0$, then $\frac12\e^{r|t|}-\cosh(rt)=-\frac12\e^{-r|t|}$ has the transform $-r/(r^2+w^2)$, which is the same expression in $L_0^-$. If $L_0^-=0$, a constant is removed, and the corresponding term is $0$. Under the stated conditions $L_n^->0$ for all $n\ge1$.
+\end{proof}
+
+For $y>0$ let $\psi(x,y)=\arg\Gamma(x+\frac32+\ii y)-\arg\Gamma(x+\ii y)$ be the continuous branch that tends to $\frac{3\pi}4$ as $y\to\infty$, and let $\alpha=\psi(x_1,y)-\psi(x_2,y)$. Then $\alpha\to0$ for $y\to\infty$ and
+\begin{equation}\label{eq:alpha}
+ T_k=\tfrac14\bigl|Q(x_1+\ii y)Q(x_2-\ii y)\bigr|\cos\alpha .
+\end{equation}
+
+\begin{lemma}\label{lem:size}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $|Q(z)|\ge|z|^{-1}|z+1|^{-1/2}$ if $\RR z>0$, and $|Q(z)|\ge|z|^{-1}|z+2|^{-1/2}$ if $\RR z>-1$, $z\ne0$.
+\item Let $y>0$. If $x>0$, then $\psi$ decreases in $x$, and
+\[
+ \Bigl|\frac{\partial\psi}{\partial x}\Bigr|\le\frac32\Bigl(\frac1y+\frac{0.65}{y^2}\Bigr),\qquad
+ \Bigl|\frac{\partial\psi}{\partial x}\Bigr|\le\frac32\cdot0.65\Bigl(\frac1{x^2}+\frac1x\Bigr).
+\]
+If $x>-1$, then $|\partial\psi/\partial x|\le\frac32\bigl(\frac2y+\frac{1.3}{y^2}\bigr)$.
+\item Let $\cos\alpha\ge0$. Then $T_k(w)\ge2\cos\alpha\,(k_+^2+w^2)^{-3/2}$ with $k_+=k+\frac32+p$ if $x_1>0$, and the same with $k+\frac72+p$ in place of $k_+$ if $x_1>-1$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) For $x\ge\frac12$,
+\[
+ \frac{\partial^2}{\partial x^2}\ln|\Gamma(x+\ii y)|=\RR\int_0^\infty\frac{t\,\e^{-(x+\ii y)t}}{1-\e^{-t}}\dd t=\int_0^\infty\frac{t/2}{\sinh(t/2)}\,\e^{-(x-\frac12)t}\cos(yt)\dd t>0,
+\]
+because $\frac{t/2}{\sinh(t/2)}$ and $\e^{-a|t|}$ have positive transforms, and so has their product. So $\ln|\Gamma|$ is convex in $x\ge\frac12$, which gives $|\Gamma(z+\frac12)/\Gamma(z)|^2\le|\Gamma(z+1)/\Gamma(z)|=|z|$ for $\RR z\ge\frac12$. For $\RR z>0$ write $Q(z)=\frac1z\cdot\Gamma(z+1)/\Gamma(z+\frac32)$. For $\RR z>-1$ write
+\[
+ Q(z)=\frac{z+\frac32}{z(z+1)}\cdot\frac{\Gamma(z+2)}{\Gamma(z+\frac52)}
+\]
+and use $|z+\frac32|\ge|z+1|$.
+
+(b) From the series of the digamma function,
+\[
+ \frac{\partial\psi}{\partial x}=-\int_0^{3/2}\sum_{n\ge0}\frac{2(x+u+n)\,y}{\bigl((x+u+n)^2+y^2\bigr)^2}\dd u .
+\]
+As a function of $v>0$, $2vy/(v^2+y^2)^2$ rises and then falls. Its integral is $1/y$ and its maximum is $\frac{3\sqrt3}8y^{-2}<0.65y^{-2}$. A sum over unit steps is at most the integral plus the maximum. If $v$ takes both signs, this is counted twice. As a function of $y$ the maximum is $\frac{3\sqrt3}8v^{-2}$, and $\sum_n(x+n)^{-2}\le x^{-2}+x^{-1}$.
+
+(c) Insert (a) in~\eqref{eq:alpha}. All four factors are bounded by powers of $|x_2+1+\ii y|=\frac12|k+\frac32+p+\ii w|$, or of $|x_2+2+\ii y|$ if $x_1>-1$.
+\end{proof}
+
+\section{Power rules, and the rule with the cube}\label{sec:rule}
+
+\subsection{The mean cost of a power rule}
+Let $g>0$, $p=\frac{1+g}2$ and $M=1+\frac g2$. Let $\xi$ be the measure $\rho^M q$, divided by its total mass. Draw a site with probability proportional to $m_i/|p_i|^{1+g}=\rho_i^{2+g}q_i$. The mean cost at the drawn site is at most $c'R$ if and only if $\int\rho^{1+g}\bigl(\Phi-c'\rho\,q(\text{all})\bigr)\dd q\le0$. Insert~\eqref{eq:pair} and symmetrise. The weight $\rho^{1+g}$ becomes $(\rho\rho')^p\cosh(pt)$ and $\rho^{2+g}$ becomes $(\rho\rho')^M\cosh(Mt)$, where $t$ now stands for $t-t'$. So the integral is a positive multiple of
+\begin{gather}
+ -\iint S(t-t')\dd\xi\dd\xi'-\sum_{k\ge1}\iint K_k(t-t')\cos k(\theta-\theta')\dd\xi\dd\xi',\label{eq:mean}\\
+ S(t)=c'\cosh(Mt)-E(\e^{-|t|})\,\e^{|t|/2}\cosh(pt),\qquad K_k(t)=B_k(t)\cosh(pt).\notag
+\end{gather}
+Because $M-\frac g2=1$, the balance condition~\eqref{eq:hub} says $\int\e^{-gt/2}\e^{\ii\theta}\dd\xi=0$, so
+\begin{equation}\label{eq:free}
+ \iint\cosh\frac{g(t-t')}2\,\cos(\theta-\theta')\dd\xi\dd\xi'=0 .
+\end{equation}
+\emph{Any multiple of $\cosh(gt/2)$ may be added to $K_1$}, but to no other $K_k$.
+
+\subsection{Proof of Theorem~\ref{thm:cube}}
+Let $g=2$, so $p=\frac32$ and $M=2$, and let $c'=1.2733$.
+
+\emph{Waves with $k\ge2$.} Here $x_1=\frac{k-2}2\ge0$ and $x_2=x_1+\frac32$. For $x>0$ let $\psi_0(x)=\arg\Gamma(x+\frac12+\ii y)-\arg\Gamma(x+\ii y)$. This is decreasing in $x$, because $\frac{\partial}{\partial x}\arg\Gamma(x+\ii y)=\sum_n\frac y{(x+n)^2+y^2}$ is decreasing. Moreover $\psi_0(x)+\psi_0(x+\frac12)=\arctan\frac yx$, so $\psi_0(x)\ge\frac12\arctan\frac yx$, and $\psi(x,y)=\arctan\frac yx+\psi_0(x+1)$. Hence
+\[
+ 0\le\alpha=\arctan\frac y{x_1}-\arctan\frac y{x_1+\frac32}+\psi_0(x_1+1)-\psi_0\bigl(x_1+\tfrac52\bigr),
+\]
+with $\arctan(y/0)=\frac\pi2$. Since $\arctan(\ell v)\le\ell\arctan v$ for $\ell\ge1$,
+\[
+ \psi_0(x_1+1)=\arctan\frac y{x_1+1}-\psi_0\bigl(x_1+\tfrac32\bigr)\le\Bigl(\frac32-\frac12\Bigr)\arctan\frac y{x_1+\frac32} .
+\]
+So $\alpha\le\frac\pi2$ and $T_k\ge0$. By Lemma~\ref{lem:gamma}, $K_k$ is positive definite for $k\ge3$, and $K_2$ is a positive definite function plus the constant $\frac12c_{2,0}=\frac18$. A positive constant is positive definite. So all terms with $k\ge2$ in~\eqref{eq:mean} are at most $0$.
+
+\emph{The wave $k=1$.} Here $x_1=-\frac12$, $x_2=1$ and $c_{1,0}=1$. Let $F(t)=0.196\,\e^{-t^2/4}$. By~\eqref{eq:free}, $K_1$ may be replaced by
+\[
+ K_1-0.804\cosh t=\bigl[K_1-\cosh t+F\bigr]+\bigl[0.196\cosh t-F\bigr].
+\]
+By Lemma~\ref{lem:gamma} the first bracket has the transform $T_1(w)+0.392\sqrt\pi\,\e^{-w^2}$. To see that it is positive for large $w$, use $\Gamma(-\frac12+\ii y)=\Gamma(\frac12+\ii y)/(-\frac12+\ii y)$, which gives $\psi(-\frac12,y)=\pi-\psi_0(1)$ and
+\[
+ \alpha=\pi-2\psi_0(1)-\arctan\frac{y}{3/2} .
+\]
+Now $2\psi_0(1)\le \psi_0(\frac12)+\psi_0(1)=\arctan2y$, so $\alpha\ge0$. And $2\psi_0(1)\ge \psi_0(1)+\psi_0(\frac32)=\arctan y\ge\arctan\frac3{2y}$ if $y^2\ge\frac32$, so $\alpha\le\frac\pi2$ for $w^2\ge6$. So $T_1\ge0$ for $w\ge2.45$. On the remaining interval the computation of Section~\ref{sec:computer} shows
+\begin{equation}\label{eq:C1}
+ T_1(w)+0.392\sqrt\pi\,\e^{-w^2}>0\qquad(0\le w\le2.46).
+\end{equation}
+So the first bracket is positive definite. In the second bracket use $|\cos|\le1$. It remains to show $S(t)\ge0.196(\cosh t-\e^{-t^2/4})$ for all $t\ge0$. The computation shows
+\begin{equation}\label{eq:C2}
+ 1.2733\cosh2t-E(\e^{-t})\e^{t/2}\cosh\tfrac{3t}2\ge0.196\bigl(\cosh t-\e^{-t^2/4}\bigr)\qquad(0\le t\le6).
+\end{equation}
+For $t\ge6$ use $E(s)\le1+0.2733\,s^2$, which holds since $E(s)-1=\sum_{n\ge1}a_n^2s^{2n}\le(c-1)s^2$. Then
+\[
+ S(t)\ge\Bigl[0.63665-\tfrac12\bigl(1+0.2733\e^{-2t}\bigr)\bigl(1+\e^{-3t}\bigr)\Bigr]\e^{2t}>0.136\,\e^{2t}>0.196\cosh t .
+\]
+So~\eqref{eq:mean} is at most $0$.\qed
+
+\begin{remark}
+With $c'=c$ the function $S$ for $g=2$ takes negative values. Its minimum is about $-4.2\cdot10^{-6}$ at $t=0.0073$. For two dense evenly filled rings of equal $\xi$-mass at this distance, all waves in~\eqref{eq:mean} vanish in the limit, and the mean cost exceeds $cR$ by about $2.1\cdot10^{-6}R$.
+\end{remark}
+
+\section{If no site is good, the set is a thin and even ring}\label{sec:thin}
+
+\textbf{From here to the end of Section~\ref{sec:end} assume that $\delta(Y)\ge0$ at every site $Y$.} The aim is a contradiction. The constants in Table~\ref{tab:par} are fixed throughout.
+
+\begin{table}[t]
+\caption{Fixed constants.}\label{tab:par}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+constant & value & use\\
+\midrule
+$g$; $p$; $M$ & $3.8$; $2.4$; $2.9$ & exponent of the rule in Section~\ref{sec:thin}\\
+$\eps_0$; $A$ & $1.5\cdot10^{-8}$; $1.5\cdot10^{-7}$ & allowance in~\eqref{eq:C5}; spread in~\eqref{eq:spread}\\
+$\tau_0$ & $0.021$ & half-width of the ring $\mathcal S$\\
+$\beta$, $a$, $\kappa$ & $5.4$, $0.373$, $1/\sin(0.835)=1.34899\ldots$ & weights of Section~\ref{sec:weights}, splitting\\
+$\bar\eps$; $y_0$ & $0.42$; $2(1+\bar\eps)=2.84$ & bounds for the correction of a weight and for $y_{XY}$\\
+$\tau_1$, $\tau_2$ & $0.0025$, $0.001$ & cut-offs for $|u|$ in Section~\ref{sec:averages}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The certificate}
+Appendix~\ref{app:cert} lists $18$ exponents $\gamma_j>0$ and two rows of coefficients $\lambda_j'$, $\lambda_j''$ with $\sum_j\lambda_j''=\frac14$. Let $\lambda=\sum_j\lambda_j'$ and
+\begin{align*}
+ F_1&=\sum_j\lambda_j'\e^{-\gamma_jt^2}, & Z_1&=\lambda\cosh(1.9t)-F_1, & P_1&=K_1-\cosh(1.9t)+F_1,\\
+ F_2&=\sum_j\lambda_j''\e^{-\gamma_jt^2}, & Z_2&=\tfrac14\cosh(0.9t)-F_2, & P_2&=K_2-\tfrac14\cosh(0.9t)+F_2 .
+\end{align*}
+Since $1.9=g/2$, by~\eqref{eq:free} $K_1$ may be replaced by $K_1-(1-\lambda)\cosh(1.9t)=P_1+Z_1$. Also $K_2=P_2+Z_2$. For $k\ge3$ put $P_k=K_k$. As $c_{1,0}=1$ and $c_{2,0}=\frac14$, Lemma~\ref{lem:gamma} gives the transforms of all $P_k$: they are $T_k+\widehat F_k$ for $k=1,2$ and $T_k$ for $k\ge3$. The computation shows
+\begin{gather}
+ T_k(w)+\widehat F_k(w)>0.02\sqrt\pi\,\e^{-w^2/4}\qquad(k=1,2;\ w\ge0),\label{eq:C3}\\
+ T_k(w)>0\qquad(3\le k\le60;\ 0\le w\le8),\label{eq:C4}\\
+ S(t)-|Z_1(t)|-|Z_2(t)|\ge0.1\min(t^2,0.01)-\eps_0\qquad(t\ge0),\label{eq:C5}
+\end{gather}
+where $S$ is taken with $c'=c$. In~\eqref{eq:C3} the computer treats $w\le200$. For larger $w$, Lemma~\ref{lem:size} gives $\alpha\le\frac32p(\frac2y+\frac{1.3}{y^2})<0.08$ and a lower bound for $T_k$ that exceeds all Gaussian terms. In~\eqref{eq:C5} the computer treats $t\le6$. For $t\ge6$ one has $S(t)\ge0.13\,\e^{2.9t}$ as in Section~\ref{sec:rule}, while $|Z_1|+|Z_2|\le\bigl(|\lambda|+\frac14+\sum|\lambda_j'|+\sum|\lambda_j''|\bigr)\e^{1.9t}$. The bracket is below $31$, also with the $0.001$ from the right side added, and $0.13\,\e^{t}\ge0.13\,\e^6>52$. In the remaining cases $T_k>0$ by Lemma~\ref{lem:size}(b): for $3\le k\le60$ and $w\ge8$, $\alpha\le\frac32p\bigl(\frac14+\frac{0.65}{16}\bigr)<1.05$; for $k\ge61$ and all $w$, $\alpha\le\frac32p\cdot0.65\bigl(x_1^{-2}+x_1^{-1}\bigr)<0.0841$, since $x_1\ge29.05$.
+
+So all $P_k$ are positive definite. By assumption~\eqref{eq:mean} is at least $0$. With $|\cos|\le1$ at $Z_1$ and $Z_2$ this gives
+\begin{equation}\label{eq:energy}
+ 0.1\iint\min\bigl((t-t')^2,0.01\bigr)\dd\xi\dd\xi'+\sum_{k\ge1}\mathcal D_k\le\eps_0,\qquad
+ \mathcal D_k=\iint P_k(t-t')\cos k(\theta-\theta')\dd\xi\dd\xi'\ge0 .
+\end{equation}
+
+\subsection{Consequences}
+Some site $t'$ has $\int\min((t-t')^2,0.01)\dd\xi(t)\le10\,\eps_0=A$. Scale all lengths so that $t'=0$:
+\begin{equation}\label{eq:spread}
+ \int\min(t^2,0.01)\dd\xi\le A=1.5\cdot10^{-7} .
+\end{equation}
+
+\emph{Moments.} Let $\xi_k=\int\e^{\ii k\theta}\dd\xi$. Then
+\begin{equation}\label{eq:moments}
+ |\xi_k|\le\sqrt{V_k\,\mathcal D_k}+\ell_k,\qquad |\xi_k|\le1,
+\end{equation}
+with the following numbers $V_k$, $\ell_k$. Let $\chi$ be a Gaussian window with transform $\widehat\chi$. By the Cauchy--Schwarz inequality,
+\[
+ \Bigl|\int\chi(t)\e^{\ii k\theta}\dd\xi\Bigr|^2\le\mathcal D_k\cdot\frac1{2\pi}\int\frac{|\widehat\chi(w)|^2}{T_k(w)}\dd w\qquad(k\ge3).
+\]
+\begin{itemize}
+\item $3\le k\le60$: $\chi=\e^{-t^2}$ and $V_k=\int_0^\infty\e^{-w^2/2}\,T_k(w)^{-1}\dd w$. Upper bounds are computed on cells for $w\le8$, and Lemma~\ref{lem:tails}(a) covers the rest. For example $V_3\le71.3$ and $V_{60}\le1.36\cdot10^5$.
+\item $k=1,2$: $V_k=50$. By~\eqref{eq:C3}, $P_k(t)-0.02\,\e^{-t^2}$ is positive definite, and $\e^{-(t-t')^2}=\e^{-t^2}\e^{-t'^2}\bigl(1+\sum_{j\ge1}\frac{(2tt')^j}{j!}\bigr)$, where each term of the sum has a nonnegative quadratic form. So $\mathcal D_k\ge0.02\,|\int\e^{-t^2}\e^{\ii k\theta}\dd\xi|^2$.
+\item $k>60$: $\chi=\e^{-t^2/2s_k^2}$ with $s_k=s_0(k/61)^{-r}$, where $(r,s_0)$ is one of $(0.4,0.03)$, $(0.4,0.06)$, $(0.4,0.12)$, $(0.6,0.03)$, chosen anew in each use. By Lemma~\ref{lem:size}(c), with $k_+=k+\frac32+p$, and by H\"older's inequality for a normal variable $w$ of variance $1/(2s_k^2)$,
+\[
+ V_k=\frac{\sqrt\pi\,s_k}{2\cos0.0841}\Bigl(k_+^4+\frac{k_+^2}{s_k^2}+\frac3{4s_k^4}\Bigr)^{3/4}.
+\]
+\item $\ell_k$ is a bound for $\int(1-\chi)\dd\xi$: by $1-\e^{-v}\le\min(1,v)$ and~\eqref{eq:spread}, $\ell_k=\min\bigl\{1,A\max\bigl(100,\frac1{2s_k^2}\bigr)\bigr\}$ for $k>60$ and $\ell_k=100A$ for $k\le60$.
+\end{itemize}
+Since~\eqref{eq:moments} holds for every window, the pair $(r,s_0)$ may be chosen separately for each function that is averaged below. The window has to shrink with $k$; with a fixed window $\sum_kV_k/k^4$ would diverge.
+
+\begin{lemma}[tails]\label{lem:tails}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For $3\le k\le60$ and $k_+=k+\frac32+p$, $\displaystyle\int_8^\infty\frac{\e^{-w^2/2}}{T_k(w)}\dd w\le10^{-11}\,(k_+^2+100)^{3/2}$.
+\item Let $n_0\ge1$. The sum $\sum_{k>n_0}|f_k|$ is at most $C_f/n_0$ if $|f_k|\le C_f/k^2$ for all $k>n_0$. It is $\frac{4}{\pi(2n_0+1)}$ if $f_k=d_k$, and $\sum_j2w_jr_j^{n_0+1}/(1-r_j)$ if $f_k=\sum_j2w_jr_j^k$ with $w_j\ge0$, $0<r_j<1$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) For $w\ge8$, $\cos\alpha\ge\cos1.05>0.497$. By Lemma~\ref{lem:size}(c), $1/T_k\le1.01(k_+^2+w^2)^{3/2}\le1.01(k_+^2+100)^{3/2}\max\{1,(w/10)^3\}$, and $\int_8^\infty\e^{-w^2/2}\max\{1,(w/10)^3\}\dd w<10^{-14}$. (b) Sum the series.
+\end{proof}
+
+\emph{Averages.} Let $f(\phi)=f_0+\sum_{k\ge1}f_k\cos k\phi$ with $\sum|f_k|<\infty$, and let $n_0=200\,000$. Use~\eqref{eq:moments} with one of the four windows for $k\le n_0$, and only $|\xi_k|\le1$ for $k>n_0$. By~\eqref{eq:energy} and Cauchy--Schwarz, for every $\theta_0$
+\begin{gather}
+ \Bigl|\int f(\theta-\theta_0)\dd\xi-f_0\Bigr|\le\erra(f),\label{eq:single}\\
+ \erra(f)\ceq\min_{(r,s_0)}\Bigl\{\Bigl(\eps_0\sum_{k\le n_0}f_k^2V_k\Bigr)^{1/2}+\sum_{k\le n_0}|f_k|\ell_k\Bigr\}+\sum_{k>n_0}|f_k| .\notag
+\end{gather}
+If all $f_k\ge0$ for $k\ge1$, then
+\begin{gather}
+ \iint f(\theta-\theta')\dd\xi\dd\xi'-f_0=\sum_kf_k|\xi_k|^2\le\errb(f),\label{eq:double}\\
+ \errb(f)\ceq\min_{(r,s_0)}\Bigl\{2\eps_0\max_{k\le n_0}f_kV_k+2\sum_{k\le n_0}f_k\ell_k^2\Bigr\}+\sum_{k>n_0}f_k .\notag
+\end{gather}
+The minimum is over the four windows; $V_k$ and $\ell_k$ depend on them for $k>60$. The cut at $n_0$ is needed for the window with $r=0.6$, for which $\sum_k|f_k|\ell_k$ over all $k$ can be infinite. The last sums are bounded by Lemma~\ref{lem:tails}(b); for the majorants of Section~\ref{sec:averages} they are below $10^{-12}$.
+
+Two cases are used often. If $|f_k|\le C_f/k^2$ for all $k\ge1$, then $\erra(f)\le r_0C_f$ with $r_0=9.46\cdot10^{-4}$. This holds with $C_f=\frac1\pi\operatorname{Var}(f')$, the total variation of $f'$ over the circle divided by $\pi$. If $|f_k|\le d_k$, then $\erra(f)\le r_N=7.84\cdot10^{-4}$.
+
+\section{The ring and the sites outside it}\label{sec:ring}
+
+Let $\mathcal S$ be the set of sites with $|t|\le\tau_0=0.021$ and $\mathcal O$ the set of all other sites. By~\eqref{eq:spread}, $\xi(\mathcal O)\le A/\tau_0^2$.
+
+\subsection{From \texorpdfstring{$\xi$}{xi} to \texorpdfstring{$q$}{q}}
+Up to a constant factor $q=\rho^{-M}\xi$. Let
+\[
+ \omega=\frac{\e^{M\tau_0}-1}{\tau_0}\sqrt A+\frac A{\tau_0^2}\le0.0015 .
+\]
+Then $\int|1_{\mathcal S}\rho^{-M}-1|\dd\xi\le\omega$, since $|\e^{-Mt}-1|\le\frac{\e^{M\tau_0}-1}{\tau_0}|t|$ on $\mathcal S$. So $\int_{\mathcal S}\rho^{-M}\dd\xi\ge1-\omega$. Normalise $q(\mathcal S)=1$. For $0\le f\le f_{\max}$ this gives
+\begin{align}
+ \int_{\mathcal S}f(\theta-\theta_0)\dd q&\le\Sup f\ceq\frac{\min\bigl\{f_0+\erra+\omega f_{\max},\ \e^{M\tau_0}(f_0+\erra)\bigr\}}{1-\omega},\label{eq:Sup}\\
+ \iint_{\mathcal S\times\mathcal S}f(\theta-\theta')\dd q\dd q'&\le\Dbl f\ceq\frac{\min\bigl\{f_0+\errs+(2\omega+\omega^2)f_{\max},\ \e^{2M\tau_0}(f_0+\errs)\bigr\}}{(1-\omega)^2},\label{eq:Dbl}
+\end{align}
+where $\erra=\erra(f)$, and $\errs=\errb(f)$ if all $f_k\ge0$ for $k\ge1$ and $\errs=\erra(f)$ otherwise. The moments $q_k=\int_{\mathcal S}\e^{\ii k\theta}\dd q$ satisfy $|q_k|\le(|\xi_k|+\omega)/(1-\omega)$; in particular $|q_2|\le0.0024$.
+
+The following bound is used for points of different length. By Lemma~\ref{lem:gamma} with $p=0$, where $\alpha=0$, $B_k$ is positive definite, so $|B_k(t)|\le B_k(0)=d_k$ and
+\begin{equation}\label{eq:bk}
+ |b_k(s)|\le\sqrt s\,d_k\le d_k\qquad(0\le s\le1).
+\end{equation}
+
+\subsection{No site lies far outside}
+\begin{lemma}\label{lem:outer}
+All sites in $\mathcal O$ have $t<-\tau_0$.
+\end{lemma}
+\begin{proof}
+Otherwise let $Y$ be a site with the largest $\rho_Y$, so $\rho_Y>\e^{\tau_0}$. Use the measure $\rho^{-M}\dd\xi$, without normalisation, and divide $\delta(Y)$ by $\rho_Y$.
+
+For $X\in\mathcal S$, $|X-Y|\le|\e^{\ii\theta_X}-Y|+|\rho_X-1|$. As a function of $\theta_X$, the first term divided by $\rho_Y$ has the mean $E(1/\rho_Y)\le E(\e^{-\tau_0})$ and, by~\eqref{eq:bk}, coefficients of size at most $d_k$. It differs from its mean by at most $\sum d_k=c$. For the second term, $\int_{\mathcal S}|\rho-1|\rho^{-M}\dd\xi\le\e^{(1+M)\tau_0}\sqrt A$. So $\mathcal S$ contributes at most
+\[
+ -(1-\omega)\bigl[c-E(\e^{-\tau_0})\bigr]+r_N+c\,\omega+\e^{(1+M)\tau_0}\sqrt A .
+\]
+For $X\in\mathcal O$, $|X-Y|-c\rho_Y\le\rho_X-(c-1)\rho_Y$. Divided by $\rho_Y$ and multiplied by $\rho_X^{-M}$ this is at most $(\rho_X-c+1)\rho_X^{-M}$, or negative, if $\rho_X\le1$, and at most $2-c$ if $1<\rho_X\le\rho_Y$. The function $(v-c+1)v^{-M}$ has its maximum at $v=(c-1)M/(M-1)$, and this maximum is less than $1.85$. So $\mathcal O$ contributes at most $1.85A/\tau_0^2$. The computation shows
+\begin{equation}\label{eq:C6}
+ c-E(\e^{-\tau_0})\ge0.01285>0.00375\ge\frac{r_N+c\,\omega+\e^{(1+M)\tau_0}\sqrt A+1.85A/\tau_0^2}{1-\omega} .
+\end{equation}
+So $\delta(Y)<0$, against the assumption.
+\end{proof}
+
+\subsection{Coordinates in the ring}
+Let $\sigma=\sqrt\rho$. Keep $q(\mathcal S)=1$ and rescale the lengths once more so that $\int_{\mathcal S}\sigma\dd q=1$. With $d_*=\frac{\sqrt A}2\e^{(M+\frac12)\tau_0}/(1-\omega)$ the old mean of $\sigma$ differs from $1$ by at most $d_*$, because $|\e^{t/2}-1|\le\frac12\e^{\tau_0/2}|t|$. For $X,Y\in\mathcal S$ put
+\[
+ u_X=\sigma_X-1,\qquad \Delta=\sigma_X-\sigma_Y,\qquad D=\rho_X-\rho_Y=\Delta(\sigma_X+\sigma_Y).
+\]
+Then $\int_{\mathcal S}u\dd q=0$, and on $\mathcal S$
+\begin{gather*}
+ |u|\le\um\ceq\max\Bigl\{\frac{\e^{\tau_0/2}}{1-d_*}-1,\ 1-\frac{\e^{-\tau_0/2}}{1+d_*}\Bigr\}\le0.01077,\\
+ \mu\ceq\int_{\mathcal S}u^2\dd q\le\bar\mu\ceq\frac{\e^{(1+M)\tau_0}A}{4(1-\omega)(1-d_*)^2}\le4.1\cdot10^{-8},
+\end{gather*}
+because a variance is at most the second moment about any point. The \emph{radial energy} is
+\[
+ U\ceq\iint_{\mathcal S\times\mathcal S}\Delta^2\dd q\dd q'=2\mu .
+\]
+The sites in $\mathcal O$ have $\rho\le s_*\ceq\e^{-\tau_0}/(1-d_*)^2<1$. From $|X-Y|^2=D^2+\rho_X\rho_YN^2$ with $N=N(\theta_X-\theta_Y)$ it follows that
+\begin{equation}\label{eq:e}
+ |X-Y|=\sigma_X\sigma_YN+e,\qquad 0\le e=\frac{D^2}{|X-Y|+\sigma_X\sigma_YN}\le\min\Bigl\{|D|,\ \frac{2z_0\Delta^2}N\Bigr\},
+\end{equation}
+with $z_0=1+\um^2/(1-\um)^2$, because $\frac{(\sigma_X+\sigma_Y)^2}{4\sigma_X\sigma_Y}=1+\frac{\Delta^2}{4\sigma_X\sigma_Y}$. The \emph{angular energy} is
+\[
+ G\ceq\iint_{\mathcal S\times\mathcal S}\sigma_X\sigma_YH(\theta_X-\theta_Y)\dd q\dd q'\ge0,\qquad H\ceq\sum_{k\ge2}d_k\cos k\phi=c-N-d_1\cos\phi .
+\]
+With $P(Y)=\int_{\mathcal S}\sigma_XN(\theta_X-\theta_Y)\dd q(X)$, for $Y\in\mathcal S$
+\begin{equation}\label{eq:deltaring}
+ \frac{\delta(Y)}{\sigma_Y}=P(Y)-c\,\sigma_Y+\frac1{\sigma_Y}\int_{\mathcal S}e\dd q(X)+\frac1{\sigma_Y}\int_{\mathcal O}\bigl(|X-Y|-c\rho_Y\bigr)\dd q(X).
+\end{equation}
+
+\section{Weights that see the neighbours}\label{sec:weights}
+
+The term $e$ in~\eqref{eq:deltaring} is dangerous: it is about $2\Delta^2/N$ for pairs with $|\Delta|\ll N$, and the mean of $1/N$ over all angles is infinite. The weights are designed so that most of it cancels.
+
+\subsection{Definition}
+Let $\hs=1/(1-\um)$, $\Theta=4(1+\um)/c$, and for $v\ge0$
+\[
+ \varphi(v)=\frac{2\hs v}{\sqrt{(2\hs v)^2+4N^2}},\qquad \bar y=y_0-\kappa N ,
+\]
+where $\varphi(0)\ceq0$. As $N\le2$ and $2\kappa<y_0$, $\bar y\ge0$. Both depend on an angle through $N$. For $Y\in\mathcal S$ put
+\[
+ \eps_Y=\hs\Bigl[\beta|u_Y|+\Theta\int_{\mathcal S}\bar y\,\bigl(\varphi(|u_Y|)+\varphi(|u_X|)\bigr)\dd q(X)\Bigr].
+\]
+For a pair let $\eps_{XY}=\frac12(\eps_X+\eps_Y)$ and
+\begin{equation}\label{eq:h}
+ y_{XY}=\max\bigl\{0,\ 2(1+\eps_{XY})-\kappa N\bigr\},\qquad
+ h_{YX}=\frac{2\,y_{XY}\,e_{XY}}{c\,(\sigma_Y-\sigma_X)}\quad(0\text{ if }\sigma_X=\sigma_Y).
+\end{equation}
+Finally
+\[
+ \eta_Y=\int_{\mathcal S}h_{YX}\dd q(X),\qquad W_Y=1+\frac{\beta u_Y+\eta_Y}{\sigma_Y} .
+\]
+So $\eta_Y$ is positive if $Y$ lies further out than its neighbours in angle.
+
+\emph{Why $y_{XY}$ has this form.} The numbers $h_{YX}=-h_{XY}$ describe a transfer of weight within each pair, from the inner to the outer mirror point. Suppose for a moment that $y\ge0$ is any symmetric function of the pair and that $h$ is defined with it as in~\eqref{eq:h}. Section~\ref{sec:inside} will show two effects. The transfer in the pair gains $y\,e$, which is about $2y\Delta^2/N$. And it changes the balance with all other sites, which costs at most about $\frac yN\Delta^2+\frac{y(2-d_1N)}{c^2}G$, where $G$ is the angular energy. Together with the direct terms $(1+\eps_{XY})\,e$, the factor of $\Delta^2$ is about
+\[
+ \frac{2(1+\eps_{XY})-2y+y}N=\frac{2(1+\eps_{XY})-y}N .
+\]
+For $y=0$ this is not bounded as $N\to0$, and its mean over the angles diverges like a logarithm. This is the obstacle for all rules of Theorem~\ref{thm:norule}. The cost in $G$ grows with $y$, so $y$ should be as small as possible. The choice in~\eqref{eq:h} is the smallest $y\ge0$ for which the factor of $\Delta^2$ is at most the constant $\kappa$. The transfer vanishes for pairs with a large angle, where $\kappa N\ge2(1+\eps_{XY})$. The value of $\kappa$ balances the two costs.
+
+\begin{lemma}\label{lem:weights}
+If $\eps_Y\le\bar\eps=0.42$ for all $Y\in\mathcal S$, then
+\[
+ |h_{YX}|\le \Theta\,\bar y\,\varphi(|\Delta|)\qquad\text{and}\qquad \frac{|\beta u_Y+\eta_Y|}{\sigma_Y}\le\eps_Y .
+\]
+In particular $W_Y>0$.
+\end{lemma}
+\begin{proof}
+The assumption gives $y_{XY}\le\bar y$. Let $v=|D|/(\sigma_X\sigma_Y)=|\Delta|\bigl(\frac1{\sigma_X}+\frac1{\sigma_Y}\bigr)\le2\hs|\Delta|$. By~\eqref{eq:e}, $e/|D|=v/(\sqrt{v^2+N^2}+N)$. As $(\sqrt{v^2+N^2}+N)^2\ge v^2+4N^2$, this is at most $\varphi(|\Delta|)$. With $|D|\le2(1+\um)|\Delta|$ the first claim follows. The function $\varphi$ is concave with $\varphi(0)=0$, so it is subadditive, and $\varphi(|\Delta|)\le\varphi(|u_X|)+\varphi(|u_Y|)$. This gives the second claim.
+\end{proof}
+The number $\eps_Y$ is defined with the constant $y_0$ and not with $y_{XY}$. So it can be bounded first, without Lemma~\ref{lem:weights}, and Section~\ref{sec:averages} shows $\eps_Y\le0.3830$. By assumption $\delta\ge0$, so
+\begin{equation}\label{eq:J}
+ J\ceq\int_{\mathcal S}W\,\delta\dd q\ge0 .
+\end{equation}
+Because $W\delta=\delta+(\beta u+\eta)\frac\delta\sigma$, the weight $1$ multiplies $\delta=\sigma\cdot\frac\delta\sigma$, while $\beta u$ and $\eta$ multiply the quantity $\delta/\sigma$ of~\eqref{eq:deltaring} itself. The rest of the proof shows $J<0$. Terms with all sites in $\mathcal S$ are bounded by multiples of $G$ and $U$, and terms with a site in $\mathcal O$ by a multiple of $q(\mathcal O)$.
+
+\subsection{Terms inside the ring}\label{sec:inside}
+Take the first three terms of~\eqref{eq:deltaring}. Let $\ssi=\int_{\mathcal S}\sigma\e^{\ii\theta}\dd q$ and $\su=\int_{\mathcal S}u\,\e^{\ii\theta}\dd q$.
+\begin{enumerate}[label=(\roman*)]
+\item\label{i1} \emph{Weight $1$.} As $N=c-d_1\cos\phi-H$, $\int_{\mathcal S}\sigma\dd q=1$ and $\int_{\mathcal S}\sigma^2\dd q=1+\frac U2$, the terms are
+\[
+ -G-d_1|\ssi|^2-\frac c2U+\iint e .
+\]
+\item\label{i2} \emph{Weight $\beta u/\sigma$.} As $\int_{\mathcal S}u\dd q=0$, the terms without $e$ are
+\[
+ -\frac{c\beta}2U-\beta d_1\RR(\ssi\overline{\su})-\beta\iint u_Y\sigma_XH .
+\]
+\item\label{i3} \emph{Weight $\eta/\sigma$.} As $h_{YX}=-h_{XY}$, the terms without $e$ are
+\[
+ \frac12\iint h_{YX}\bigl[P(Y)-P(X)\bigr]-\frac c2\iint h_{YX}(\sigma_Y-\sigma_X)=\frac12\iint h_{YX}\bigl[P(Y)-P(X)\bigr]-\iint y_{XY}\,e .
+\]
+\item\label{i4} The parts with $e$ in \ref{i2} and \ref{i3} are at most $\iint\eps_Y\,e=\iint\eps_{XY}\,e$, because $e$ is symmetric.
+\end{enumerate}
+Together the coefficient of $e$ is $1+\eps_{XY}-y_{XY}$. The last summand is the gain from the neighbours.
+
+\emph{The difference $P(Y)-P(X)$.} It has a first harmonic of size at most $d_1|\ssi|N$. For the rest use the Cauchy--Schwarz inequality for the positive definite kernel $H$ and $2(H(0)-H(\phi))=2N-2d_1(1-\cos\phi)=2N-d_1N^2$:
+\begin{equation}\label{eq:Pdiff}
+ |P(Y)-P(X)|\le d_1|\ssi|N+\sqrt{G\,(2N-d_1N^2)} .
+\end{equation}
+
+\begin{lemma}[pair inequality]\label{lem:pairineq}
+For every pair of sites in $\mathcal S$, with $y=y_{XY}$ and $N>0$,
+\begin{equation}\label{eq:pairineq}
+ (1+\eps_{XY}-y)\,e+\frac{y\,e}{c|\Delta|}\sqrt{G(2N-d_1N^2)}\le z_0\Bigl[\kappa\Delta^2+\frac{y(2-d_1N)}{c^2}G\Bigr],
+\end{equation}
+where the second term on the left is $0$ if $\Delta=0$. For $N=0$ and $\Delta\ne0$ the left side is $-(1+\eps_{XY})e\le0$.
+\end{lemma}
+\begin{proof}
+Let $\Delta\ne0$, $N>0$ and $e=2z\Delta^2/N$, where $z\le z_0$ by~\eqref{eq:e}. The left side is $z$ times
+\[
+ \frac{2(1+\eps_{XY}-y)\Delta^2}N+\frac{2y}N\,|\Delta|\cdot\frac{\sqrt{G(2N-d_1N^2)}}c\le\frac{2(1+\eps_{XY})-y}N\,\Delta^2+\frac{y(2-d_1N)}{c^2}G .
+\]
+If $y>0$, then $2(1+\eps_{XY})-y=\kappa N$. If $y=0$, then $2(1+\eps_{XY})\le\kappa N$. In both cases the right side is at most the bracket in~\eqref{eq:pairineq}, which is nonnegative as $2-d_1N\ge2-2d_1>0$. So $z$ may be replaced by $z_0$. If $N=0$, then $y=2(1+\eps_{XY})$ and $P(Y)=P(X)$.
+\end{proof}
+
+\emph{The first harmonic in \ref{i3}.} With $\Upsilon\ceq\bigl(\iint y_{XY}^2\bigr)^{1/2}$,
+\[
+ \iint\frac{y\,e}{c|\Delta|}\,d_1|\ssi|N\le\frac{2z_0d_1}c\,|\ssi|\iint y|\Delta|\le\frac{2z_0d_1}c\,|\ssi|\,\Upsilon\sqrt U .
+\]
+
+\emph{The first harmonic and the hub.} Let $\zeta=\int_{\mathcal O}\rho\,\e^{\ii\theta}\dd q$. The balance condition~\eqref{eq:hub} and $\rho=\sigma^2=1+2u+u^2$ give
+\begin{equation}\label{eq:p1}
+ \ssi=-\su-\zeta-r_1,\qquad |r_1|\le\int_{\mathcal S}u^2\dd q=\frac U2 .
+\end{equation}
+Also $|\su|^2\le\int u^2\dd q\cdot\max_\vartheta\int\cos^2(\theta-\vartheta)\dd q\le\frac U4(1+|q_2|)$. Hence
+\begin{equation}\label{eq:harm}
+ -\beta d_1\RR(\ssi\overline{\su})-d_1|\ssi|^2\le(\beta-1)d_1|\su|^2+(\beta+2)d_1|\su|\Bigl(|\zeta|+\frac U2\Bigr).
+\end{equation}
+(The computation gives the factor $\beta-2$ in the last term. The larger number $\beta+2$ is used here and in the programs.)
+
+\emph{The last term in \ref{i2}.} Let $\Lambda$ be a number with $\iint v_Xv_YH\dd q\dd q'\le\Lambda\int v^2\dd q$ for all real functions $v$ on $\mathcal S$. Then
+\[
+ \beta\Bigl|\iint u_Y\sigma_XH\Bigr|\le\beta\sqrt{G\,\Lambda\tfrac U2}\le a\,G+\frac{\beta^2\Lambda}{8a}\,U .
+\]
+Such a number is found as follows. Let $w_k=\sqrt{d_k}\int v\,\e^{-\ii k\theta}\dd q$ and $F=\RR\sum_{k=2}^{24}\sqrt{d_k}\,w_k\e^{\ii k\theta}$. Then $\sum_{k=2}^{24}|w_k|^2=\int vF\dd q$, and
+\[
+ \int F^2\dd q\le\sum_{j,k=2}^{24}|w_j||w_k|\,\mathcal Q_{jk},\qquad \mathcal Q_{jk}=\tfrac12\sqrt{d_jd_k}\,\bigl(|q_{j-k}|+|q_{j+k}|\bigr),\quad q_0=1 .
+\]
+So $\sum_{k=2}^{24}|w_k|^2$ is at most the largest eigenvalue of $\mathcal Q$ times $\int v^2\dd q$. The waves with $k>24$ add at most $\sum_{k>24}d_k=\frac4{49\pi}$. The largest eigenvalue is bounded by $\max_j(\mathcal Qz)_j/z_j$ with a positive vector $z$.
+
+\emph{Sum.} In the first harmonic of \ref{i3} write $|\ssi|\le|\su|+|\zeta|+\frac U2$ and insert $|\su|\le\frac12\sqrt{1+|q_2|}\,\sqrt U$. The pair inequality~\eqref{eq:pairineq} is integrated over all pairs. The bounds for the terms without $\zeta$ are then multiples of $G$ and $U$:
+\begin{center}\small\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}lll@{}}
+\toprule
+terms & factor of $G$ & factor of $U$\\
+\midrule
+\ref{i1}, without $\ssi$ and $e$ & $-1$ & $-\frac c2=-0.6366\ldots$\\
+\ref{i2}, first term & & $-\frac{c\beta}2=-3.4377\ldots$\\
+first harmonics of \ref{i1} and \ref{i2}, \eqref{eq:harm} & & $\frac14(\beta-1)d_1(1+|q_2|)\le0.9360$\\
+\ref{i2}, last term & $a=0.373$ & $\beta^2\Lambda/(8a)\le1.0857$\\
+\ref{i3} without first harmonic, and all $e$, \eqref{eq:pairineq} & $z_0\Psi\le0.5999$ & $z_0\kappa\le1.3492$\\
+first harmonic of \ref{i3} & & $\frac{z_0d_1}c\sqrt{1+|q_2|}\,\Upsilon\le0.6733$\\
+all products with $\frac U2$ from~\eqref{eq:p1} & & $(\beta+2)d_1\sqrt{2\bar\mu}\le0.0018$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The numbers use Section~\ref{sec:end}. So these terms are at most $c_GG+c_UU$ with
+\begin{align}
+ c_G&=-1+a+z_0\,\Psi,\qquad \Psi\ceq\frac1{c^2}\iint y_{XY}(2-d_1N),\label{eq:cG}\\
+ c_U&=-\frac c2-\frac{c\beta}2+\frac{(\beta-1)d_1(1+|q_2|)}4+\frac{z_0d_1}c\sqrt{1+|q_2|}\,\Upsilon+\frac{\beta^2\Lambda}{8a}+z_0\kappa+(\beta+2)d_1\sqrt{2\bar\mu}.\label{eq:cU}
+\end{align}
+The last summand of $c_U$ is enough, since the products with $\frac U2$ are at most
+\[
+ U\sqrt U\,\Bigl[0.2504(\beta+2)d_1+1.0002\,\frac{d_1}c\,\Upsilon\Bigr],\qquad\text{and }\Upsilon<2 .
+\]
+
+\subsection{Terms with sites outside the ring}\label{sec:outside}
+All bounds are for one site $X\in\mathcal O$, per unit of $q(X)$. Recall $\rho_X\le s_*<1$.
+\begin{enumerate}[label=(\roman*),resume]
+\item\label{o1} \emph{Weight $1$.} Use $|X-Y|\le|X-\e^{\ii\theta_Y}|+|\rho_Y-1|$, $|\rho_Y-1|\le2|u_Y|+u_Y^2$, $\int_{\mathcal S}\rho\dd q\ge1$ and~\eqref{eq:single}, \eqref{eq:bk}:
+\[
+ \int_{\mathcal S}\bigl(|X-Y|-c\rho_Y\bigr)\dd q(Y)\le-\bigl[c-E(s_*)\bigr]+\frac{r_N+c\,\omega}{1-\omega}+2\sqrt{\bar\mu}+\bar\mu .
+\]
+\item\label{o2} \emph{Weight $\beta u/\sigma$.} Since $-c\sigma_Y\le(|X-Y|-c\rho_Y)/\sigma_Y\le c(1+\um)$, the terms are at most $\beta c(1+\um)\sqrt{\bar\mu}$.
+\item\label{o3} \emph{Weight $\eta/\sigma$.} Let $v(Y)=|X-Y|/\sigma_Y-c\sigma_Y$. By antisymmetry the terms are
+\[
+ \frac12\iint h_{YZ}\bigl(v(Y)-v(Z)\bigr)\dd q(Y)\dd q(Z) .
+\]
+From $|Y-Z|\le|D|+\sigma_Y\sigma_ZN$ one gets
+\begin{gather*}
+ |v(Y)-v(Z)|\le\frac{|Y-Z|}{\sigma_Y}+|X-Z|\,\Bigl|\frac1{\sigma_Y}-\frac1{\sigma_Z}\Bigr|+c|\Delta|\le(1+\um)N+C_1|\Delta|,\\
+ C_1=2(1+\um)\hs+\bigl(s_*+(1+\um)^2\bigr)\hs^2+c\le5.37 .
+\end{gather*}
+By~\eqref{eq:e} and Lemma~\ref{lem:weights}, and since $\varphi(|\Delta|)\le\varphi(2\um)\le1$, the terms are at most
+\[
+ \sqrt{2\bar\mu}\,\Bigl[\frac{2z_0(1+\um)}c\,\Upsilon+\frac{\Theta C_1}2\Bigl(y_0\iint\bar y\,\varphi(2\um)\Bigr)^{1/2}\Bigr].
+\]
+\item\label{o4} \emph{Terms with $\zeta$.} As $|\zeta|\le q(\mathcal O)$, the terms with $|\zeta|$ in~\eqref{eq:harm} and in the first harmonic of \ref{i3} are at most
+\[
+ \sqrt{2\bar\mu}\,\Bigl[\tfrac12(\beta+2)d_1\sqrt{1+|q_2|}+\frac{2z_0d_1}c\,\Upsilon\Bigr].
+\]
+\end{enumerate}
+
+\section{The averages, and the end of the proof of Theorem~\ref{thm:main}}\label{sec:end}
+
+\subsection{The averages}\label{sec:averages}
+\emph{The numbers $\eps_Y$.} The function $\varphi(v)/v$ decreases, so $\varphi(v)\le(v/\tau)\varphi(\tau)$ for $v\ge\tau$. Also $\varphi\le1$, and the set $\{|u|>\tau_1\}$ has $q$-mass at most $\bar\mu/\tau_1^2$. For the mean use $\varphi(v)\le\varphi(\tau_2)(1+v/\tau_2)$ for all $v\ge0$ and $\int_{\mathcal S}|u|\dd q\le\sqrt{\bar\mu}$. With $\tau_1=0.0025$ and $\tau_2=0.001$ this gives
+\begin{align}
+ \eps_Y&\le\hs\Bigl\{\beta\um+\Theta\Bigl[\Sup\bigl(\bar y\,\varphi(\um)\bigr)+\Sup\bigl(\bar y\,\varphi(\tau_1)\bigr)+\frac{y_0\bar\mu}{\tau_1^2}\Bigr]\Bigr\},\label{eq:epsmax}\\
+ \int_{\mathcal S}\eps_Y\dd q&\le\eps_{\mathrm m}\ceq\hs\Bigl\{\beta\sqrt{\bar\mu}+2\Theta\Bigl[\Dbl\bigl(\bar y\,\varphi(\tau_2)\bigr)+\frac{\sqrt{\bar\mu}}{\tau_2}\Sup\bigl(\bar y\,\varphi(\tau_2)\bigr)\Bigr]\Bigr\}.\label{eq:epsmean}
+\end{align}
+
+\emph{Majorants.} To apply \eqref{eq:Sup} and~\eqref{eq:Dbl}, the four functions $\bar y\,\varphi(v)$ with $v=\um,\tau_2,\tau_1,2\um$ are replaced by majorants
+\[
+ A_0+\sum_jw_j\,\frac{1-r_j^2}{(1-r_j)^2+r_jN^2},\qquad w_j\ge0,\ 0<r_j<1 .
+\]
+The fractions are Poisson kernels with the Fourier coefficients $2r_j^k$, so all coefficients of a majorant with $k\ge1$ are positive. The numbers $A_0,w_j,r_j$ are part of the certificate. Both the function and its majorant decrease in $N\in[0,2]$. So it is enough to compare the value of the function at one grid point with the value of the majorant at the next. For the upper bound $f_{\max}$ the value $y_0$ is used, which bounds the function itself.
+
+\emph{The numbers $\Upsilon$ and $\Psi$.} Let $y^0=\max\{0,2-\kappa N\}$. Then $y_{XY}\le y^0+2\eps_{XY}$, and
+\begin{align*}
+ \Upsilon^2&\le\Dbl\bigl((y^0)^2\bigr)+\eps_{\mathrm m}\Sup(4y^0)+4\bar\eps\,\eps_{\mathrm m},\\
+ c^2\Psi&\le\Dbl\bigl((2-d_1N)y^0\bigr)+2\eps_{\mathrm m}\Sup(2-d_1N).
+\end{align*}
+The function $y^0$ vanishes for $|\phi|\ge\phi_0\ceq1.67$, since $\kappa=1/\sin(\phi_0/2)$. With $I_1=4(1-\cos\frac{\phi_0}2)$ and $I_2=2\phi_0-2\sin\phi_0$, the integrals of $N$ and $N^2$ over $[0,\phi_0]$, the means are
+\[
+ \frac{4\phi_0-4\kappa I_1+\kappa^2I_2}\pi,\qquad \frac{4(2\phi_0-\kappa I_1)}\pi,\qquad \frac{4\phi_0-2(\kappa+d_1)I_1+\kappa d_1I_2}\pi
+\]
+for $(y^0)^2$, $4y^0$ and $(2-d_1N)y^0$. For these three functions $|f_k|\le C_f/k^2$ with
+\[
+ \frac{8\kappa+4\phi_0\kappa(\kappa+1)}\pi,\qquad\frac{16\kappa+4\kappa\phi_0}\pi,\qquad\frac{8\kappa+2\phi_0(2\kappa d_1+\kappa+d_1)}\pi .
+\]
+The first summand bounds the jumps of $f'$ at $0$ and $\pm\phi_0$, and the second bounds $\int|f''|$, by $|N'|\le1$ and $|N''|=\frac N4\le\frac12$. In the third function the jumps add up to $4(\kappa+d_1)+2\kappa\bigl(2-d_1N(\phi_0)\bigr)\cos\frac{\phi_0}2<10.2<8\kappa$. The function $2-d_1N$ has the mean $2-d_1c$ and the coefficients $d_1d_k$. In~\eqref{eq:Sup} and~\eqref{eq:Dbl} the values $f_{\max}=4,\,8,\,4,\,2$ are used for $(y^0)^2$, $4y^0$, $(2-d_1N)y^0$ and $2-d_1N$.
+
+\subsection{Numbers}
+Inserting everything, the computation gives the values in Table~\ref{tab:num}.
+\begin{table}[t]
+\caption{The final numbers. Upper bounds are rounded up and lower bounds down. The last line compares the gain in \ref{o1} with the sum of all losses in \ref{o1} to \ref{o4}.}\label{tab:num}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+quantity & proved & needed\\
+\midrule
+$\eps_Y$ & $\le0.3830$ & $\le0.42$\\
+$\eps_{\mathrm m}$, $\Upsilon$, $\Psi$, $\Lambda$ & $\le0.0932,\ 1.0086,\ 0.5998,\ 0.1111$ & \\
+$c_G$ & $\le-0.0271$ & $<0$\\
+$c_U$ & $\le-0.0288$ & $<0$\\
+$c-E(s_*)$ & $\ge0.01260$ & $>0.00310+0.00141+0.00175+0.00129$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Conclusion}
+By Table~\ref{tab:num},
+\[
+ J\le-0.0271\,G-0.0288\,U-0.005\,q(\mathcal O)\le0 .
+\]
+As $J\ge0$ by~\eqref{eq:J}, $G=U=q(\mathcal O)=0$. So $\mathcal O$ is empty and all mirror points have length $1$. From $G=\sum_{k\ge2}d_k|q_k|^2=0$ it follows that $q_k=\int\e^{\ii k\theta}\dd q=0$ for all $k\ge2$. But the sites have distinct angles $\theta_i$, and by Wiener's theorem
+\[
+ \frac1\ell\sum_{k=1}^{\ell}|q_k|^2\longrightarrow\sum_iq_i^2>0\qquad(\ell\to\infty).
+\]
+This is a contradiction. So some site has $\delta<0$, and Theorem~\ref{thm:main} is proved.\qed
+
+\section{No fixed rule reaches \texorpdfstring{$4/\pi$}{4/pi}}\label{sec:norule}
+
+\begin{proof}[Proof of Theorem~\ref{thm:norule}]
+Suppose that for some $f>0$ the mean cost is at most $cR$ for all sets. Take two regular $n$-gons around $0$ with the radii $r>s$ and the total weights $1-\nu$ and $\nu$, where $0<\nu<1$. The best hub is $0$. Let $n\to\infty$. The mean distance from a point at radius $r$ to the circle of radius $s$, or the other way round, is $E_{rs}=r\,E(s/r)$, and $R\to(1-\nu)r+\nu s$. In the limit the assumption becomes
+\begin{multline*}
+ (1-\nu)f(r)\bigl[(1-\nu)cr+\nu E_{rs}\bigr]+\nu f(s)\bigl[(1-\nu)E_{rs}+\nu cs\bigr]\\
+ \le c\bigl[(1-\nu)r+\nu s\bigr]\bigl[(1-\nu)f(r)+\nu f(s)\bigr],
+\end{multline*}
+which is the same as $f(r)(E_{rs}-cs)\le f(s)(cr-E_{rs})$. Since $E_{rs}$ is the mean of $|r-s\e^{\ii\phi}|$, it can be written as a complete elliptic integral,
+\[
+ E_{rs}=\frac2\pi(r+s)\,\mathbf E\bigl(\sqrt{1-v^2}\bigr),\quad v=\frac{r-s}{r+s},\qquad \mathbf E\bigl(\sqrt{1-v^2}\bigr)=1+\frac{v^2}2\Bigl(\ln\frac4v-\frac12\Bigr)+O\Bigl(v^4\ln\frac1v\Bigr).
+\]
+For $s=r(1-x)$ with $x\to0$ this gives $E_{rs}=\frac c2(r+s)+\frac{cr}8x^2\ln\frac1x\,(1+o(1))$, where $o(1)$ depends only on $x$. Hence $cr-E_{rs}>0$ for small $x$, and
+\[
+ \frac{f(s)}{f(r)}\ge\frac{E_{rs}-cs}{cr-E_{rs}}\ge1+\frac x4\ln\frac1x\qquad(0<x<x_0)
+\]
+with $x_0$ independent of $r$. Go from radius $2$ to radius $1$ in $j$ steps of equal ratio. Then $x=1-2^{-1/j}\sim\frac{\ln2}j$ and
+\[
+ \frac{f(1)}{f(2)}\ge\Bigl(1+\frac x4\ln\frac1x\Bigr)^j\longrightarrow\infty\qquad(j\to\infty),
+\]
+which is impossible.
+\end{proof}
+
+\section{What the computer proves}\label{sec:computer}
+
+\begin{figure}[t]
+\centering\includegraphics[width=0.98\textwidth]{figs/inequalities.pdf}
+\caption{The numerical inequalities. Left: the transforms in~\eqref{eq:C1} for $g=2$ and in~\eqref{eq:C3} for $g=3.8$, $k=1,2$ (left side minus right side), multiplied by $(1+w)^3$. All curves have to be positive. Right: inequality~\eqref{eq:C5}. The upper curve is $S-|Z_1|-|Z_2|+\eps_0$, the lower one is $0.1\min(t^2,0.01)$. The smallest gap that the first program proves is $3.6\cdot10^{-9}$, near $t=3.7\cdot10^{-4}$.}\label{fig:ineq}
+\end{figure}
+
+Everything in Sections~\ref{sec:prep} to~\ref{sec:norule} is proved by hand, except the statements in Table~\ref{tab:comp}. Figure~\ref{fig:ineq} shows the main ones. The last line of Table~\ref{tab:comp} includes all constants that enter there, such as $\omega$, $u_*$, $\bar\mu$, $r_0$ and $r_N$. Each statement is reduced to finitely many comparisons of explicit numbers.
+
+\begin{table}[t]
+\caption{Statements that are proved by computer. ``Cells'' are intervals on which the inequality is proved as a whole.}\label{tab:comp}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+statement & range & first program & second program\\
+\midrule
+\eqref{eq:C1} & $0\le w\le2.46$ & 240 cells & 145 steps\\
+\eqref{eq:C2} & $0\le t\le6$ & 3,950 cells & 1,651 cells\\
+\eqref{eq:C3}, $k=1$ & $0\le w\le200$ & 9,472 cells & 16,529 steps\\
+\eqref{eq:C3}, $k=2$ & $0\le w\le200$ & 7,344 cells & 12,696 steps\\
+\eqref{eq:C4} and $V_3,\dots,V_{60}$ & $0\le w\le8$ & 512 cells for each $k$ & 800 cells for each $k$\\
+\eqref{eq:C5} & $0\le t\le6$ & 3,605 cells & 2,019 cells\\
+four majorants & $0\le N\le2$ & 6,000 cells each & 6,412 to 8,476 cells\\
+\eqref{eq:C6}, Table~\ref{tab:num} & & all lines & all lines\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{How a cell is proved.} In \eqref{eq:C1}, \eqref{eq:C3} and~\eqref{eq:C4} each term $L/(L^2+w^2)$ is monotone in $w\ge0$, so its values at the ends of a cell bound it on the cell. The first $2500$ terms are used for \eqref{eq:C1} and~\eqref{eq:C3}, and the first $500$ for~\eqref{eq:C4}. The tail is bounded by $|a_n|\le C n^{-3/2}$, where $|a_n|n^{3/2}$ is decreasing. In \eqref{eq:C2} and~\eqref{eq:C5} the function $E(\e^{-t})\e^{t/2}\cosh(pt)$ is a sum of exponentials with positive coefficients. So it is convex and lies below its chord. The function $-0.1t^2$ is concave and lies above its chord. All other terms have explicit bounds for the second derivative, and the loss against the chord is at most $\frac18(\text{cell length})^2$ times this bound. The values of $E$ come from the arithmetic-geometric mean.
+
+\emph{First program.} It works with intervals. Each single operation $+,-,\times,/,\surd$ is rounded to nearest and then widened by one unit in the last place. The exponential function, $\cosh$, sine, cosine and $\pi$ are built from these operations. Three things are treated differently. Long sums are either formed exactly and rounded once, or formed in the ordinary way and then widened by $2n\cdot2^{-53}$ times the sum of the absolute values of the $n$ terms, which is twice the usual error bound. The powers $r_j^k$ in the Fourier coefficients of the majorants are formed by repeated multiplication and enlarged by the relative amount $10^{-10}$; their relative error is below $200\,000\cdot2^{-53}<3\cdot10^{-11}$. A few tails, such as the one in Lemma~\ref{lem:tails}(a), are evaluated without intervals; there the bound has a much larger reserve than the rounding error. So each printed inequality is a proof, provided that the program and the machine are correct.
+
+\emph{Second program.} It shares with the first only the two files with the numbers of the certificate. It uses other grids. The transforms are computed in double precision by marching with a bound for the derivative. An allowance of $3\cdot10^{-12}$ times the sum of the absolute values of all terms is subtracted at each step. It covers the rounding errors of the sums and of the exponential function and the square root of the standard library, whose accuracy is assumed here and not proved. The other statements use the interval type of the package \texttt{mpmath} with $100$ bits, and the majorants are compared in exact fractions.
+
+\emph{Third program.} The two inequalities for the lengths, \eqref{eq:C2} and~\eqref{eq:C5}, are the only ones with a very small margin. They are proved once more with integers only: every number is enclosed between two integer multiples of $10^{-40}$, and $\pi$, the exponential function and $E$ are computed in this form. The program uses neither derivatives nor convexity. Each term is monotone in $t\ge0$ and is evaluated at the worse end of the cell; for $E(\e^{-t})\e^{t/2}$ this holds because it is the mean of $\sqrt{2\cosh t-2\cos\phi}$ over $\phi$. This needs $357$ cells for~\eqref{eq:C2} and $5{,}345$ cells for~\eqref{eq:C5}.
+
+\emph{How to run them.} In the folder of the supplement, with Python~3, \texttt{numpy} for the first two programs and \texttt{mpmath} for the second:
+\begin{verbatim}
+   python -I -B prove.py
+   python -I -B second_check.py
+   python -I -B integer_check.py
+\end{verbatim}
+The first two runs take about one minute each, the third a few seconds. The programs stop with an error at the first comparison that fails. They end with the lines \texttt{ALL REQUESTED PARTS PROVED}, \texttt{SECOND CHECK PASSED} and \texttt{INTEGER CHECK PASSED}.
+
+\emph{How narrow are the inequalities?} In~\eqref{eq:C5} the left side exceeds the right side by at least $3.88\cdot10^{-9}$ at all ends of the cells of the third program, about a quarter of the allowance $\eps_0$. The least values of the curves in Figure~\ref{fig:ineq} (left) are about $0.028$ for $g=2$ and $0.0195$ and $0.0093$ for $g=3.8$ with $k=1$ and $k=2$; these three are plain numerical values. The allowance could be larger: Sections~\ref{sec:ring} to~\ref{sec:end} still work if $\eps_0$ and $A$ are both multiplied by $1.4$, but not if they are multiplied by $1.6$. The program \texttt{how\_large\_eps.py} of the supplement gives these numbers. On nine explicit thin rings with $1500$ to $1600$ sites the quotient $J/(G+U)$ was between $-5.01$ and $-1.02$, so the estimates in Section~\ref{sec:weights} are generous. The certificate was found by linear programming. This search is not part of the proof and not in the supplement.
+
+\section{Related work}\label{sec:related}
+
+\emph{Upper bounds before 2026.} Fekete and Meijer~\cite{FM00} move the hub to the nearest site, which gives $\sqrt2$. Dumitrescu, T\'oth and Xu~\cite{DTX08,DTX09} compare this site with the average of all stars. The average is bounded by the largest sum of distances of $n$ points on a circle, which was determined by Fejes T\'oth, as quoted in~\cite{DTX09}. If all sites have equal weights and lie on a circle around the best hub, or in evenly spaced directions, this gives the sharp value $\frac2n\cot\frac\pi{2n}$ for every $n$~\cite{DTX09}. Ismailescu and Park~\cite{IP14} sharpen the estimate of the single distances, as described in~\cite[Section~3]{IKL26}. Ismailescu, Kim and Lee~\cite{IKL26} improve the estimate of the average by a theorem of Morgenstern on the distances between two groups of points. Their paper treats the plane only. All these bounds combine two fixed choices and stay above $4/\pi$.
+
+\emph{Zhang.} The proof of Zhang~\cite{Zha26a} for $d\ge3$ has the same first half as Section~\ref{sec:rule}: a draw with probabilities that depend on the distance from the hub, positive definite angular parts, and an inequality for one radial variable. It uses the exponent $1$ and does not use the balance condition of the hub. In the plane the exponent $1$ is not enough. New in the present paper are the higher exponent, which needs the phase estimate for Gamma functions; the use of the balance condition for the first wave; the reduction to thin rings; the antisymmetric transfer of weight between sites that are close in angle and differ in their distance from the hub, which cancels the logarithmic term; and Theorem~\ref{thm:norule}. In a separate text~\cite{Zha26b} Zhang treats sites on one circle. There the proof starts with the inversion that is also Step~1 of the present proof, for an arbitrary hub, and it gives the exact constant $\frac2n\cot\frac\pi{2n}$ for each number $n$ of sites and all weights. For the best hub as centre and equal weights this is the result of~\cite{DTX09}. Zhang's proof already uses weights that depend on the neighbours of a site: the weight of a mirror point on the circle is $\tan\frac{\Delta_-}4+\tan\frac{\Delta_+}4$, where $\Delta_\pm$ are the angular gaps to its two neighbours. So weights that see the neighbours are not new as such. There they react to the gaps in angle; in Section~\ref{sec:weights} they react to differences in length. Theorem~\ref{thm:main} does not contain Zhang's result on circles, and is not contained in it. Both texts state that they were not externally reviewed; \cite{Zha26a} is described as a draft made with AI assistance, and \cite{Zha26b} mentions internal checks with AI assistance. AI tools were also used for the present paper (see the declarations).
+
+\emph{Mean distances of random points.} Buja, Logan, Reeds and Shepp~\cite{BLRS94} determined the largest mean distance of two independent random points with the same distribution and given mean square. They also use positive definite angular parts and then solve a radial problem. For $d\ge3$ the uniform distribution on a sphere is optimal, but in the plane the optimal distribution is spread over a disc. For earlier work on such extremal problems they refer to Mattner~\cite{Mat90,Mat92}. The problem of the present paper differs in two ways: the sites have weights, and the reference value is the mean distance from the best hub instead of the mean square. Here the circle is optimal in the plane as well.
+
+\emph{Facility location.} The case of a hub that must stand at one of the customers also occurs in mechanism design. Barak~\cite{Bar26} shows that no randomised rule that always returns a reported position guarantees less than $4/\pi$ in the plane, and gives a truthful rule with free positions whose expected cost is at most $4/\pi$ times the optimum. Theorem~\ref{thm:main} says that without the condition of truthfulness a reported position achieves the same factor.
+
+\section{Open questions}\label{sec:open}
+
+\begin{enumerate}[label=\arabic*.]
+\item Is $\frac2n\cot\frac\pi{2n}$ an upper bound for every set of $n$ sites, as conjectured by Dumitrescu, T\'oth and Xu~\cite{DTX09}? This is open for $n\ge4$. It is trivial for $n=2$ and proved for $n=3$ in~\cite{Zha26b}. For equal weights it is proved in~\cite{DTX09} if the sites lie on a circle around the best hub or in evenly spaced directions, and for all weights in~\cite{Zha26b} if they lie on any circle. The proof of Theorem~\ref{thm:main} gives no explicit distance from $4/\pi$ for given $n$.
+\item What is the smallest constant for a draw with probabilities $m_if(|p_i-o|)$? By Theorem~\ref{thm:cube} it is at most $1.2733$. By Theorem~\ref{thm:norule} no single $f$ gives $4/\pi$, but it is not excluded that the infimum over all $f$ is $4/\pi$. It is also open whether a function of the distance divided by the mean distance can give $4/\pi$.
+\item Which constant does the rule of Theorem~\ref{thm:cube} have if $o$ is only an approximation of the best hub?
+\item The ratio of the shortest star to the longest matching lies between $4/3$ and $1.4703$. The two factors in Corollary~\ref{cor:match} are approached by very different sets. What is the exact value?
+\item Is there a proof of Theorem~\ref{thm:main} without a computer? A direct rule with neighbour weights for all sets, not only for thin rings, could make Section~\ref{sec:thin} superfluous.
+\item What are the constants for powers of the distance and for other norms?
+\end{enumerate}
+
+\section*{Supplement}
+The supplement contains the three programs, the interval arithmetic that the first one uses, the two files with the certificate, a program with direct tests on point sets, a program on the size of the allowance, the outputs of all programs, and a description.
+
+\section*{Statements and declarations}
+
+\bigskip\noindent\emph{Use of AI tools.} \AIText
+
+\appendix
+\section{The certificate}\label{app:cert}
+Table~\ref{tab:cert} gives the numbers of Section~\ref{sec:thin} as exact decimals. The sum of the last column is exactly $\frac14$. The constants of the four majorants of Section~\ref{sec:averages} are in the supplement.
+\begin{table}[ht]
+\caption{The $18$ Gaussian terms: exponents $\gamma_j$ and coefficients $\lambda_j'$ of $F_1$ and $\lambda_j''$ of $F_2$.}\label{tab:cert}
+\small
+\begin{tabular}{@{}rrr@{\qquad\qquad}rrr@{}}
+\toprule
+$\gamma_j$ & $\lambda_j^{\prime}$ & $\lambda_j^{\prime\prime}$ & $\gamma_j$ & $\lambda_j^{\prime}$ & $\lambda_j^{\prime\prime}$\\
+\midrule
+$0.1$ & $1.0779561$ & $0.9944581$ & $9.084$ & $0.0621585$ & $-0.1666682$\\
+$0.165$ & $-2.4426174$ & $-2.401424$ & $14.992$ & $-0.0019753$ & $0.1058455$\\
+$0.272$ & $3.0521421$ & $3.3430465$ & $24.743$ & $-0.0165516$ & $-0.0640851$\\
+$0.45$ & $-2.7170668$ & $-3.2950552$ & $40.835$ & $0.0136183$ & $0.0091512$\\
+$0.742$ & $2.107124$ & $2.6866889$ & $67.394$ & $-0.0142842$ & $0.0278678$\\
+$1.224$ & $-1.1855901$ & $-1.7529269$ & $111.227$ & $0.0098281$ & $-0.0468519$\\
+$2.021$ & $0.5015066$ & $1.0566718$ & $183.568$ & $-0.0077903$ & $0.0419361$\\
+$3.335$ & $-0.023229$ & $-0.5559881$ & $302.959$ & $0.0039806$ & $-0.0245658$\\
+$5.504$ & $-0.1186348$ & $0.2853276$ & $500.0$ & $-0.0016705$ & $0.0065717$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\input{refs}
+\end{document}

@@ -1,0 +1,41 @@
+A1. Theorem 2 (g=2), inequalities (11) and (12)
+  (11): > 0 on [0,2.46], 240 cells, least (1+w)^3*value 1.68e-02  [0 s]
+  (12): holds on [0,6], 3950 cells, least margin 3.36e-05  [0 s]
+A2. (13): transforms of P_1, P_2 minus that of 0.02 exp(-t^2)
+  (13) k=1: > 0 on [0,200.0], 9472 cells, least (1+w)^3*value 1.24e-05  [16 s]
+  far part w>=200: 1.9912 > 2.2e-06
+  (13) k=2: > 0 on [0,200.0], 7344 cells, least (1+w)^3*value 4.57e-05  [30 s]
+  far part w>=200: 1.9901 > 8.6e-06
+B. (14) for k=3..60: T_k > 0 on [0,8], and V_k
+  V_3=71.215 V_4=33.008 V_10=585.1 V_60=135913; angle for w>=8 at most 1.046  [37 s]
+C. Inequality (15): S-|Z1|-|Z2| >= 0.1 min(t^2,0.01) - 1.5e-8
+  far part t>=6: 51.92 > 31.52
+  holds on [0,6.00], 3605 cells, least margin 3.63e-09 at t=3.72e-04  [38 s]
+  rho      <= 0.000945774
+  errd     <= 0.000783662
+  om       <= 0.00149821
+  es       <= 0.0107659
+  mu       <= 4.07786e-08
+  z0       <= 1.00012
+  H0       <= 3.17541
+  q2       <= 0.0023828
+  supeta   <= 0.320708
+  meaneta  <= 0.0910492
+  epsmax   <= 0.382967
+  em       <= 0.0931424
+  kap      <= 1.34899
+  Y        <= 1.00853
+  J        <= 0.599774
+  lam      <= 0.111064
+  cG       <= -0.0271545
+  cB       <= -0.0289268
+  gain     >= 0.012605
+  er       <= 0.00309919
+  ost      <= 0.00140336
+  oeta     <= 0.00174592
+  ob       <= 0.00128205
+  go       >= 0.0128516
+  outer    <= 0.00374646
+  all five conditions proved: eps_Y < 0.42, cG < 0, cB < 0, sites far inside, sites outside
+[48 s]
+ALL REQUESTED PARTS PROVED: A1 A2 B C1 C2 D

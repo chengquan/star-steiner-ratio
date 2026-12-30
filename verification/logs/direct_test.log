@@ -1,0 +1,10 @@
+Section 5: sets 6000 largest value of excess + al*spread - EPS: -0.0003027376274656976
+n 1500 amp 0.0001 k 1 mode 0: J -4.864e-07  G* 4.654e-07  B 1.000e-08  J/(G*+B) -1.023  largest eps_Y 0.001
+n 1500 amp 0.0001 k 2 mode 0: J -5.035e-07  G* 4.658e-07  B 1.000e-08  J/(G*+B) -1.058  largest eps_Y 0.001
+n 1500 amp 0.0003 k 3 mode 0: J -8.268e-07  G* 4.671e-07  B 9.000e-08  J/(G*+B) -1.484  largest eps_Y 0.002
+n 1500 amp 0.0003 k 40 mode 0: J -9.861e-07  G* 4.654e-07  B 9.000e-08  J/(G*+B) -1.775  largest eps_Y 0.004
+n 1500 amp 0.0002 k 0 mode 1: J -1.097e-06  G* 5.389e-07  B 7.786e-08  J/(G*+B) -1.779  largest eps_Y 0.012
+n 1501 amp 0.0003 k 750 mode 0: J -1.152e-06  G* 4.648e-07  B 9.000e-08  J/(G*+B) -2.076  largest eps_Y 0.006
+n 1500 amp 0.0002 k 2 mode 2: J -8.591e-07  G* 5.410e-07  B 8.000e-08  J/(G*+B) -1.384  largest eps_Y 0.004
+n 1500 amp 0.0005 k 5 mode 2: J -3.175e-06  G* 9.228e-07  B 5.000e-07  J/(G*+B) -2.232  largest eps_Y 0.009
+n 1600 amp 0.001 k 0 mode 3: J -1.189e-05  G* 4.101e-07  B 1.963e-06  J/(G*+B) -5.010  largest eps_Y 0.040

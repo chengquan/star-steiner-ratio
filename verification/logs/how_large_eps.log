@@ -1,0 +1,6 @@
+  all five conditions proved: eps_Y < 0.42, cG < 0, cB < 0, sites far inside, sites outside
+factor 1.4 : all conditions hold
+factor 1.6 : at least one condition fails
+(11): least (1+w)^3 * (left side minus right side) = 0.02814 at w = 0.000
+(13) k=1: least (1+w)^3 * (left side minus right side) = 0.01951 at w = 3.556
+(13) k=2: least (1+w)^3 * (left side minus right side) = 0.00931 at w = 3.616

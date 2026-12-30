@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the paper."
+title: "The star Steiner ratio of the plane is 4/pi"
+type: software
+authors:
+  - family-names: Cheng
+    given-names: Quan
+    email: ivin.chengquan@gmail.com
+version: 1.0.0
+date-released: 2026-12-31
+preferred-citation:
+  type: unpublished
+  title: "The star Steiner ratio of the plane is 4/pi"
+  authors:
+    - family-names: Cheng
+      given-names: Quan
+  year: 2026
