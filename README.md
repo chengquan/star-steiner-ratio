@@ -6,19 +6,23 @@ Paper and verification programs by Quan Cheng.
 
 ## The result
 
-Finitely many sites $p_1,\dots,p_n$ in the plane, at least two of them distinct, have weights $m_i>0$. Joining all of them to a hub $x$ costs
+Finitely many sites $p_1,\dots,p_n$ in the plane, at least two of them distinct, have weights $m_i \gt 0$. Joining all of them to a hub $x$ costs
 
-$$C(x)=\sum_i m_i\,|x-p_i| .$$
+```math
+C(x)=\sum_i m_i\,|x-p_i| .
+```
 
 The hub may be any point of the plane, with least cost $R=\min_x C(x)$, or it may have to be one of the sites.
 
 **Theorem 1.** There is always a site $p_i$ with
 
-$$C(p_i)<\frac4\pi\,R .$$
+```math
+C(p_i)<\frac{4}{\pi}\,R .
+```
 
-The constant $4/\pi=1.2732\ldots$ cannot be lowered: sites spread evenly on a circle come arbitrarily close to it. This is the conjecture of S. P. Fekete and H. Meijer ([*On minimum stars and maximum matchings*, 2000](https://doi.org/10.1007/PL00009508)), who proved the bound $\sqrt2$.
+The constant $4/\pi=1.2732\ldots$ cannot be lowered: sites spread evenly on a circle come arbitrarily close to it. This is the conjecture of S. P. Fekete and H. Meijer ([*On minimum stars and maximum matchings*, 2000](https://doi.org/10.1007/PL00009508)), who proved the bound $\sqrt{2}$.
 
-This is a statement about stars. It is not the Gilbert–Pollak conjecture, which is about shortest trees and the number $\sqrt3/2$.
+This is a statement about stars. It is not the Gilbert–Pollak conjecture, which is about shortest trees and the number $\sqrt{3}/2$.
 
 ## How the proof is checked
 
