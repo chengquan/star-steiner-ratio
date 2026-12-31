@@ -48,7 +48,7 @@ The paper has not been peer reviewed yet. Please report errors as an issue.
 
 ## Lean formalisation (in progress)
 
-The folder [`lean/`](lean) contains the Lean 4 formalisation. The main theorem is not yet fully proved in Lean: it is proved from nine numerical inequalities, whose Lean proofs are under way; [`lean/README.md`](lean/README.md) says what is done and what is missing.
+The folder [`lean/`](lean) contains the Lean 4 formalisation. The main theorem is not yet fully proved in Lean: it is proved from seven numerical inequalities, whose Lean proofs are under way; [`lean/README.md`](lean/README.md) says what is done and what is missing.
 
 ## Building the paper
 
