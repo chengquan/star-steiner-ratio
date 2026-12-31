@@ -46,6 +46,10 @@ They must end with `ALL REQUESTED PARTS PROVED`, `SECOND CHECK PASSED` and `INTE
 
 The paper has not been peer reviewed yet. Please report errors as an issue.
 
+## Lean formalisation (in progress)
+
+The folder [`lean/`](lean) contains the parts of the proof that are formalised in Lean 4 so far. The main theorem is not yet fully proved in Lean; [`lean/README.md`](lean/README.md) says what is done and what is missing.
+
 ## Building the paper
 
 ```
@@ -59,7 +63,7 @@ AI tools (Claude, Anthropic) were used to find the results, to develop the proof
 
 ## Licence
 
-Programs and data: MIT. Paper: CC BY 4.0. See [`LICENSE`](LICENSE).
+Programs, data and Lean files: MIT. Paper: CC BY 4.0. See [`LICENSE`](LICENSE).
 
 ## Citation
 
