@@ -48,7 +48,7 @@ The paper has not been peer reviewed yet. Please report errors as an issue.
 
 ## Lean proof
 
-**Theorem 1 is proved completely in Lean 4**, with all numerical inequalities it needs and without the Python programs: see `Hub.mainTheorem` in [`lean/MainThm.lean`](lean/MainThm.lean) and the statement in [`lean/Statement.lean`](lean/Statement.lean). The proof has no `sorry`, no `native_decide`, and uses only the standard axioms of Lean. [`lean/README.md`](lean/README.md) describes the files and says how to check them. Theorems 2 and 3 and Corollary 4 of the paper are not formalised.
+**That the star Steiner ratio of the plane is 4/π is proved completely in Lean 4**, with all numerical inequalities it needs and without the Python programs: see Theorem 1, `Hub.mainTheorem`, in [`lean/MainThm.lean`](lean/MainThm.lean), `Hub.starSteinerRatio` in [`lean/Sharp.lean`](lean/Sharp.lean), and the statement in [`lean/Statement.lean`](lean/Statement.lean). The proof has no `sorry`, no `native_decide`, and uses only the standard axioms of Lean. [`lean/README.md`](lean/README.md) describes the files and says how to check them. Theorems 2 and 3 and Corollary 4 of the paper are not formalised.
 
 ## Building the paper
 

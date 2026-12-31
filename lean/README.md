@@ -1,4 +1,4 @@
-# Lean 4 proof of Theorem 1
+# Lean 4 proof that the star Steiner ratio of the plane is 4/π
 
 `MainThm.lean` proves the main theorem of the paper without any hypothesis:
 
@@ -19,9 +19,19 @@ def MainTheorem : Prop :=
 
 In words: for at least two distinct sites in the plane with positive weights and for every point `o`, some site costs less than 4/π times the cost of `o`. With a best hub as `o` this is Theorem 1.
 
-The proof contains all numerical inequalities that it needs; it does not use the Python programs. There is no `sorry` and no `native_decide`. `#print axioms Hub.mainTheorem` gives `propext`, `Classical.choice` and `Quot.sound`, the standard axioms of Lean.
+`Sharp.lean` adds the other half, with regular polygons: 4/π cannot be lowered. Both halves together are
 
-**Not formalised:** Theorem 2 (the rule with the cube), Theorem 3 (no fixed rule reaches 4/π), Corollary 4 (matchings), and the remark that regular polygons come arbitrarily close to 4/π.
+```lean
+def ValidBound (c : ℝ) : Prop :=
+  ∀ (n : ℕ), 2 ≤ n → ∀ (p : Fin n → ℂ) (m : Fin n → ℝ), Function.Injective p → (∀ i, 0 < m i) →
+    ∀ o : ℂ, ∃ i, cost p m (p i) ≤ c * cost p m o
+
+theorem Hub.starSteinerRatio : IsLeast {c : ℝ | ValidBound c} (4 / Real.pi)
+```
+
+The proof contains all numerical inequalities that it needs; it does not use the Python programs. There is no `sorry` and no `native_decide`. `#print axioms` gives, for both theorems, `propext`, `Classical.choice` and `Quot.sound`, the standard axioms of Lean.
+
+**Not formalised:** Theorem 2 (the rule with the cube), Theorem 3 (no fixed rule reaches 4/π) and Corollary 4 (matchings).
 
 ## Files
 
@@ -41,6 +51,7 @@ The proof contains all numerical inequalities that it needs; it does not use the
 | `TailA`, `Tails`, `SumA` to `SumD`, `SumR0` to `SumR3`, `Sums` | the error sums, with closed bounds for their tails | Sections 5.3 and 8.1 |
 | `Maj`, `NumLamP`, `NumLast` | the four majorants, the bound for the 23 x 23 matrix, the table of numbers | Sections 7.2 and 8 |
 | `Conclusion`, `Final`, `MainThm` | the contradiction and the assembly | Section 8 |
+| `Sharp` | regular polygons: 4/π cannot be lowered; the ratio is 4/π | Section 1.1 |
 
 `Main5` is an intermediate step (the theorem with the numerical inequalities as hypotheses) and is not needed for `MainThm`.
 
@@ -54,4 +65,4 @@ lake exe cache get
 lake build
 ```
 
-At the end, `MainThm` prints the axioms. The files were checked in the order of their imports, one at a time, from an empty output folder with these two versions; this takes about two hours on a desktop computer. `lake build` checks several files at once and needs correspondingly more memory (a single file needs up to about 6 GB).
+`MainThm` and `Sharp` print the axioms. The files were checked in the order of their imports, one at a time, from an empty output folder with these two versions; this takes about two hours on a desktop computer. `lake build` checks several files at once and needs correspondingly more memory (a single file needs up to about 6 GB).
