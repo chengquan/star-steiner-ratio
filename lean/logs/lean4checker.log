@@ -1,0 +1,148 @@
+lean4checker v4.15.0 (commit be02a47), Lean 4.15.0, one file at a time
+replaying Statement
+[1] Statement ok 9 s
+replaying Inversion
+[2] Inversion ok 9 s
+replaying Weights
+[3] Weights ok 8 s
+replaying Ring
+[4] Ring ok 8 s
+replaying Inside
+[5] Inside ok 8 s
+replaying Outside
+[6] Outside ok 8 s
+replaying Conclusion
+[7] Conclusion ok 8 s
+replaying Fourier
+[8] Fourier ok 8 s
+replaying Series
+[9] Series ok 9 s
+replaying Averages
+[10] Averages ok 8 s
+replaying Split
+[11] Split ok 8 s
+replaying Const
+[12] Const ok 8 s
+replaying Config
+[13] Config ok 9 s
+replaying Lambda
+[14] Lambda ok 8 s
+replaying GamCauchy
+[15] GamCauchy ok 9 s
+replaying GamSize
+[16] GamSize ok 8 s
+replaying GamPhase
+[17] GamPhase ok 9 s
+replaying GamLower
+[18] GamLower ok 10 s
+replaying GamPSD
+[19] GamPSD ok 9 s
+replaying GamTrans
+[20] GamTrans ok 8 s
+replaying GamMoments
+[21] GamMoments ok 9 s
+replaying VLowA
+[22] VLowA ok 9 s
+replaying VLow
+[23] VLow ok 8 s
+replaying VCellA
+[24] VCellA ok 9 s
+replaying VCellB
+[25] VCellB ok 8 s
+replaying VCellC
+[26] VCellC ok 8 s
+replaying VCell
+[27] VCell ok 8 s
+replaying VC3
+[28] VC3 ok 21 s
+replaying VC4
+[29] VC4 ok 16 s
+replaying VC5
+[30] VC5 ok 16 s
+replaying VNum
+[31] VNum ok 11 s
+replaying VTab
+[32] VTab ok 9 s
+replaying NumLamP
+[33] NumLamP ok 9 s
+replaying Bounds
+[34] Bounds ok 9 s
+replaying Y0
+[35] Y0 ok 8 s
+replaying YSer
+[36] YSer ok 8 s
+replaying YPsi
+[37] YPsi ok 8 s
+replaying Final
+[38] Final ok 8 s
+replaying Maj
+[39] Maj ok 34 s
+replaying SumA
+[40] SumA ok 8 s
+replaying SumB
+[41] SumB ok 8 s
+replaying SumC
+[42] SumC ok 8 s
+replaying SumD
+[43] SumD ok 8 s
+replaying SumR0
+[44] SumR0 ok 24 s
+replaying SumR1
+[45] SumR1 ok 30 s
+replaying SumR2
+[46] SumR2 ok 34 s
+replaying SumR3
+[47] SumR3 ok 28 s
+replaying Sums
+[48] Sums ok 7 s
+replaying NumLast
+[49] NumLast ok 9 s
+replaying NumC3Data
+[50] NumC3Data ok 1 s
+replaying Sec5Def
+[51] Sec5Def ok 7 s
+replaying NumCell
+[52] NumCell ok 9 s
+replaying NumExp
+[53] NumExp ok 9 s
+replaying NumC3
+[54] NumC3 ok 10 s
+replaying NumC3Main
+[55] NumC3Main ok 77 s
+replaying NumC5Data
+[56] NumC5Data ok 1 s
+replaying NumE
+[57] NumE ok 10 s
+replaying NumC5
+[58] NumC5 ok 10 s
+replaying NumC5b
+[59] NumC5b ok 10 s
+replaying NumC5Main
+[60] NumC5Main ok 29 s
+replaying Sec5
+[61] Sec5 ok 9 s
+replaying Sec5Final
+[62] Sec5Final ok 10 s
+replaying TailA
+[63] TailA ok 9 s
+replaying Tails
+[64] Tails ok 9 s
+replaying MainThm
+[65] MainThm ok 9 s
+replaying Sharp
+[66] Sharp ok 10 s
+replaying Audit
+[67] Audit ok 9 s
+replaying CubePhase
+[68] CubePhase ok 8 s
+replaying CubeC1
+[69] CubeC1 ok 11 s
+replaying CubeC2
+[70] CubeC2 ok 9 s
+replaying Cube
+[71] Cube ok 10 s
+replaying Matching
+[72] Matching ok 9 s
+replaying NoRule
+[73] NoRule ok 9 s
+ALL FILES PASS (73 files)

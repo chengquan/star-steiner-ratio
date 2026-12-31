@@ -131,7 +131,7 @@ lemma ck_zero {k : ℕ} (hk : 1 ≤ k) (hk2 : k ≤ 2) : ck k 0 = (c4 k : ℝ) /
 
 /-- `T_k(w)` is at least the 200 terms -/
 theorem Tk_ge {k : ℕ} (hk : 1 ≤ k) (hk2 : k ≤ 2) {C : ℕ} {CL : List ℕ} (hC : 10 ^ 20 * -ck k 1 ≤ C)
-    (hc : chain k 1 (C :: CL) = true) {w : ℝ} (hw : w ≠ 0) :
+    (hc : chain k 1 (C :: CL) = true) {w : ℝ} (_hw : w ≠ 0) :
     (c4 k : ℝ) / 4 * hh (lm k 0) (w ^ 2) + (c4 k : ℝ) / 4 * hh (lp k 0) (w ^ 2) + -SR k (w ^ 2) 1 (C :: CL) ≤ Tk k w := by
   have hz : 0 ≤ w ^ 2 := sq_nonneg w
   have et : ∀ n : ℕ, -2 * an n * an (n + k) *

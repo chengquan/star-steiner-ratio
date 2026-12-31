@@ -67,6 +67,7 @@ noncomputable def DS (x t : ι → ℝ) (f : ℝ → ℝ) : ℝ := ∑ i, ∑ j,
 lemma DS_mono (hx : ∀ i, 0 ≤ x i) {f g : ℝ → ℝ} (h : ∀ d, f d ≤ g d) : DS x t f ≤ DS x t g :=
   sum_le_sum fun i _ => sum_le_sum fun j _ => mul_le_mul_of_nonneg_left (h _) (mul_nonneg (hx i) (hx j))
 
+omit [Fintype ι] in
 lemma unit_mul5 (he : ∀ i, ‖e i‖ = 1) (i j : ι) : ‖e i * (starRingEnd ℂ) (e j)‖ = 1 := by
   rw [norm_mul, he, RCLike.norm_conj, he, one_mul]
 

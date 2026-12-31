@@ -3,7 +3,7 @@ defaultTargets = ["StarSteinerRatio"]
 
 [[lean_lib]]
 name = "StarSteinerRatio"
-roots = ["Statement", "Inversion", "Weights", "Ring", "Inside", "Outside", "Conclusion", "Fourier", "Series", "Averages", "Split", "Const", "Config", "Bounds", "Lambda", "Y0", "YSer", "YPsi", "Final", "GamCauchy", "GamSize", "GamPhase", "GamLower", "GamPSD", "GamTrans", "GamMoments", "NumC3Data", "Sec5Def", "NumCell", "NumExp", "NumC3", "NumC3Main", "NumC5Data", "NumE", "NumC5", "NumC5b", "NumC5Main", "Sec5", "Sec5Final", "Main5", "VLowA", "VLow", "VCellA", "VCellB", "VCellC", "VCell", "VC3", "VC4", "VC5", "VNum", "VTab", "NumLamP", "Maj", "SumA", "SumB", "SumC", "SumD", "SumR0", "SumR1", "SumR2", "SumR3", "Sums", "NumLast", "TailA", "Tails", "MainThm", "Sharp"]
+roots = ["Statement", "Inversion", "Weights", "Ring", "Inside", "Outside", "Conclusion", "Fourier", "Series", "Averages", "Split", "Const", "Config", "Lambda", "GamCauchy", "GamSize", "GamPhase", "GamLower", "GamPSD", "GamTrans", "GamMoments", "VLowA", "VLow", "VCellA", "VCellB", "VCellC", "VCell", "VC3", "VC4", "VC5", "VNum", "VTab", "NumLamP", "Bounds", "Y0", "YSer", "YPsi", "Final", "Maj", "SumA", "SumB", "SumC", "SumD", "SumR0", "SumR1", "SumR2", "SumR3", "Sums", "NumLast", "NumC3Data", "Sec5Def", "NumCell", "NumExp", "NumC3", "NumC3Main", "NumC5Data", "NumE", "NumC5", "NumC5b", "NumC5Main", "Sec5", "Sec5Final", "TailA", "Tails", "MainThm", "Sharp", "Audit", "CubePhase", "CubeC1", "CubeC2", "Cube", "Matching", "NoRule"]
 
 [[require]]
 name = "mathlib"

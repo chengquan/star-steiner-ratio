@@ -58,7 +58,7 @@ lemma sz_low : ∀ (m : ℕ) {x y : ℝ}, 0 < x →
     have ih := sz_low m (x := x + 1) (y := y) (by linarith)
     have hr := Sz_rec (z := ⟨x, y⟩) (NP_of_re hx)
     have e2 : (⟨x, y⟩ : ℂ) + 1 = ⟨x + 1, y⟩ := by apply Complex.ext <;> simp
-    have e3 : (⟨x, y⟩ : ℂ) + 3 / 2 = ⟨x + 3 / 2, y⟩ := by apply Complex.ext <;> simp <;> norm_num
+    have e3 : (⟨x, y⟩ : ℂ) + 3 / 2 = ⟨x + 3 / 2, y⟩ := by apply Complex.ext <;> simp
     have h1 := congrArg (fun z : ℂ => (‖z‖ ^ 2) ^ 2) hr
     simp only [norm_mul, mul_pow, e2, e3, normSq4] at h1
     have hu : 0 ≤ 4 * y ^ 2 := by positivity

@@ -1,0 +1,528 @@
+Output of build_low_memory.sh (Lean 4.15.0, Mathlib v4.15.0), 1 January 2027; the lines with the axioms are left out here.
+== Run 1: from an empty output folder, all files except those of Theorem 2 (Cube*)
+[1/69] Statement  00:39
+Build completed successfully.
+[2/69] Inversion  00:40
+ℹ [1935/1935] Built Inversion
+Build completed successfully.
+[3/69] Weights  00:40
+ℹ [1936/1936] Built Weights
+Build completed successfully.
+[4/69] Ring  00:42
+ℹ [1937/1937] Built Ring
+Build completed successfully.
+[5/69] Inside  00:44
+ℹ [1938/1938] Built Inside
+Build completed successfully.
+[6/69] Outside  00:46
+ℹ [1939/1939] Built Outside
+Build completed successfully.
+[7/69] Conclusion  00:51
+ℹ [1945/1945] Built Conclusion
+Build completed successfully.
+[8/69] Fourier  00:55
+ℹ [2204/2204] Built Fourier
+Build completed successfully.
+[9/69] Series  00:56
+ℹ [2207/2207] Built Series
+Build completed successfully.
+[10/69] Averages  00:58
+ℹ [2208/2208] Built Averages
+Build completed successfully.
+[11/69] Split  01:00
+ℹ [2209/2209] Built Split
+Build completed successfully.
+[12/69] Const  01:02
+ℹ [2210/2210] Built Const
+Build completed successfully.
+[13/69] Config  01:04
+ℹ [2211/2211] Built Config
+Build completed successfully.
+[14/69] Lambda  01:07
+ℹ [2212/2212] Built Lambda
+Build completed successfully.
+[15/69] GamCauchy  01:09
+ℹ [2280/2280] Built GamCauchy
+Build completed successfully.
+[16/69] GamSize  01:10
+ℹ [2288/2288] Built GamSize
+Build completed successfully.
+[17/69] GamPhase  01:12
+ℹ [2289/2289] Built GamPhase
+Build completed successfully.
+[18/69] GamLower  01:13
+ℹ [2290/2290] Built GamLower
+Build completed successfully.
+[19/69] GamPSD  01:21
+ℹ [2277/2277] Built GamPSD
+Build completed successfully.
+[20/69] GamTrans  01:22
+ℹ [2298/2298] Built GamTrans
+Build completed successfully.
+[21/69] GamMoments  01:25
+ℹ [2300/2300] Built GamMoments
+Build completed successfully.
+[22/69] VLowA  01:28
+ℹ [2301/2301] Built VLowA
+Build completed successfully.
+[23/69] VLow  01:31
+ℹ [2302/2302] Built VLow
+Build completed successfully.
+[24/69] VCellA  01:37
+ℹ [2303/2303] Built VCellA
+Build completed successfully.
+[25/69] VCellB  01:39
+ℹ [2304/2304] Built VCellB
+Build completed successfully.
+[26/69] VCellC  01:40
+ℹ [2304/2304] Built VCellC
+Build completed successfully.
+[27/69] VCell  01:41
+ℹ [2306/2306] Built VCell
+Build completed successfully.
+[28/69] VC3  01:44
+ℹ [2307/2307] Built VC3
+Build completed successfully.
+[29/69] VC4  01:45
+ℹ [2307/2307] Built VC4
+Build completed successfully.
+[30/69] VC5  01:46
+ℹ [2307/2307] Built VC5
+Build completed successfully.
+[31/69] VNum  01:46
+ℹ [2303/2303] Built VNum
+Build completed successfully.
+[32/69] VTab  01:47
+ℹ [2311/2311] Built VTab
+Build completed successfully.
+[33/69] NumLamP  01:49
+ℹ [2316/2316] Built NumLamP
+Build completed successfully.
+[34/69] Bounds  01:51
+ℹ [2212/2212] Built Bounds
+Build completed successfully.
+[35/69] Y0  01:55
+ℹ [2209/2209] Built Y0
+Build completed successfully.
+[36/69] YSer  01:56
+ℹ [2214/2214] Built YSer
+Build completed successfully.
+[37/69] YPsi  02:06
+ℹ [2215/2215] Built YPsi
+Build completed successfully.
+[38/69] Final  02:08
+ℹ [2217/2217] Built Final
+Build completed successfully.
+[39/69] Maj  02:10
+ℹ [2215/2215] Built Maj
+Build completed successfully.
+[40/69] SumA  02:12
+ℹ [2319/2319] Built SumA
+Build completed successfully.
+[41/69] SumB  02:13
+ℹ [2320/2320] Built SumB
+Build completed successfully.
+[42/69] SumC  02:16
+ℹ [2321/2321] Built SumC
+Build completed successfully.
+[43/69] SumD  02:16
+ℹ [2322/2322] Built SumD
+Build completed successfully.
+[44/69] SumR0  02:18
+ℹ [2323/2323] Built SumR0
+Build completed successfully.
+[45/69] SumR1  02:19
+ℹ [2323/2323] Built SumR1
+Build completed successfully.
+[46/69] SumR2  02:20
+ℹ [2323/2323] Built SumR2
+Build completed successfully.
+[47/69] SumR3  02:21
+ℹ [2323/2323] Built SumR3
+Build completed successfully.
+[48/69] Sums  02:22
+ℹ [2327/2327] Built Sums
+Build completed successfully.
+[49/69] NumLast  02:22
+ℹ [2331/2331] Built NumLast
+Build completed successfully.
+[50/69] NumC3Data  02:25
+✔ [2/2] Built NumC3Data
+Build completed successfully.
+[51/69] Sec5Def  02:25
+ℹ [2301/2301] Built Sec5Def
+Build completed successfully.
+[52/69] NumCell  02:26
+ℹ [2302/2302] Built NumCell
+Build completed successfully.
+[53/69] NumExp  02:29
+ℹ [2523/2523] Built NumExp
+Build completed successfully.
+[54/69] NumC3  02:30
+ℹ [2661/2661] Built NumC3
+Build completed successfully.
+[55/69] NumC3Main  02:32
+ℹ [2662/2662] Built NumC3Main
+Build completed successfully.
+[56/69] NumC5Data  02:37
+✔ [2/2] Built NumC5Data
+Build completed successfully.
+[57/69] NumE  02:37
+ℹ [2208/2208] Built NumE
+Build completed successfully.
+[58/69] NumC5  02:39
+ℹ [2662/2662] Built NumC5
+Build completed successfully.
+[59/69] NumC5b  02:41
+ℹ [2663/2663] Built NumC5b
+Build completed successfully.
+[60/69] NumC5Main  02:44
+ℹ [2664/2664] Built NumC5Main
+Build completed successfully.
+[61/69] Sec5  02:48
+ℹ [2302/2302] Built Sec5
+Build completed successfully.
+[62/69] Sec5Final  02:49
+ℹ [2669/2669] Built Sec5Final
+Build completed successfully.
+[63/69] TailA  02:50
+ℹ [2318/2318] Built TailA
+Build completed successfully.
+[64/69] Tails  02:54
+ℹ [2319/2319] Built Tails
+Build completed successfully.
+[65/69] MainThm  02:57
+ℹ [2704/2704] Built MainThm
+Build completed successfully.
+[66/69] Sharp  02:57
+ℹ [2705/2705] Built Sharp
+Build completed successfully.
+[67/69] Audit  02:58
+ℹ [2706/2706] Built Audit
+Build completed successfully.
+[68/69] Matching  02:58
+ℹ [2705/2705] Built Matching
+Build completed successfully.
+[69/69] NoRule  02:59
+ℹ [2706/2706] Built NoRule
+Build completed successfully.
+Build completed successfully.
+ALL FILES CHECKED
+
+== Run 2: with the four files of Theorem 2; finished files are not built again
+[1/73] Statement  03:03
+Build completed successfully.
+[2/73] Inversion  03:03
+Build completed successfully.
+[3/73] Weights  03:03
+Build completed successfully.
+[4/73] Ring  03:03
+Build completed successfully.
+[5/73] Inside  03:03
+Build completed successfully.
+[6/73] Outside  03:03
+Build completed successfully.
+[7/73] Conclusion  03:03
+Build completed successfully.
+[8/73] Fourier  03:03
+Build completed successfully.
+[9/73] Series  03:03
+Build completed successfully.
+[10/73] Averages  03:03
+Build completed successfully.
+[11/73] Split  03:03
+Build completed successfully.
+[12/73] Const  03:03
+Build completed successfully.
+[13/73] Config  03:03
+Build completed successfully.
+[14/73] Lambda  03:03
+Build completed successfully.
+[15/73] GamCauchy  03:03
+Build completed successfully.
+[16/73] GamSize  03:03
+Build completed successfully.
+[17/73] GamPhase  03:03
+Build completed successfully.
+[18/73] GamLower  03:03
+Build completed successfully.
+[19/73] GamPSD  03:03
+Build completed successfully.
+[20/73] GamTrans  03:03
+Build completed successfully.
+[21/73] GamMoments  03:03
+Build completed successfully.
+[22/73] VLowA  03:03
+Build completed successfully.
+[23/73] VLow  03:03
+Build completed successfully.
+[24/73] VCellA  03:03
+Build completed successfully.
+[25/73] VCellB  03:03
+Build completed successfully.
+[26/73] VCellC  03:03
+Build completed successfully.
+[27/73] VCell  03:03
+Build completed successfully.
+[28/73] VC3  03:03
+Build completed successfully.
+[29/73] VC4  03:03
+Build completed successfully.
+[30/73] VC5  03:03
+Build completed successfully.
+[31/73] VNum  03:03
+Build completed successfully.
+[32/73] VTab  03:03
+Build completed successfully.
+[33/73] NumLamP  03:03
+Build completed successfully.
+[34/73] Bounds  03:03
+Build completed successfully.
+[35/73] Y0  03:03
+Build completed successfully.
+[36/73] YSer  03:03
+Build completed successfully.
+[37/73] YPsi  03:03
+Build completed successfully.
+[38/73] Final  03:03
+Build completed successfully.
+[39/73] Maj  03:03
+Build completed successfully.
+[40/73] SumA  03:03
+Build completed successfully.
+[41/73] SumB  03:03
+Build completed successfully.
+[42/73] SumC  03:03
+Build completed successfully.
+[43/73] SumD  03:03
+Build completed successfully.
+[44/73] SumR0  03:03
+Build completed successfully.
+[45/73] SumR1  03:04
+Build completed successfully.
+[46/73] SumR2  03:04
+Build completed successfully.
+[47/73] SumR3  03:04
+Build completed successfully.
+[48/73] Sums  03:04
+Build completed successfully.
+[49/73] NumLast  03:04
+Build completed successfully.
+[50/73] NumC3Data  03:04
+Build completed successfully.
+[51/73] Sec5Def  03:04
+Build completed successfully.
+[52/73] NumCell  03:04
+Build completed successfully.
+[53/73] NumExp  03:04
+Build completed successfully.
+[54/73] NumC3  03:04
+Build completed successfully.
+[55/73] NumC3Main  03:04
+Build completed successfully.
+[56/73] NumC5Data  03:04
+Build completed successfully.
+[57/73] NumE  03:04
+Build completed successfully.
+[58/73] NumC5  03:04
+Build completed successfully.
+[59/73] NumC5b  03:04
+Build completed successfully.
+[60/73] NumC5Main  03:04
+Build completed successfully.
+[61/73] Sec5  03:04
+Build completed successfully.
+[62/73] Sec5Final  03:04
+Build completed successfully.
+[63/73] TailA  03:04
+Build completed successfully.
+[64/73] Tails  03:04
+Build completed successfully.
+[65/73] MainThm  03:04
+Build completed successfully.
+[66/73] Sharp  03:04
+Build completed successfully.
+[67/73] Audit  03:04
+Build completed successfully.
+[68/73] CubePhase  03:04
+ℹ [2291/2291] Built CubePhase
+Build completed successfully.
+[69/73] CubeC1  03:06
+ℹ [2657/2657] Built CubeC1
+Build completed successfully.
+[70/73] CubeC2  03:08
+ℹ [2665/2665] Built CubeC2
+Build completed successfully.
+[71/73] Cube  03:12
+ℹ [2669/2669] Built Cube
+Build completed successfully.
+[72/73] Matching  03:13
+Build completed successfully.
+[73/73] NoRule  03:13
+Build completed successfully.
+Build completed successfully.
+ALL FILES CHECKED
+
+== Axioms, from the last run
+'Hub.AA_le_077' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.C3.cells_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.C3.numC3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.C5.EUz_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.C5.Es_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.C5.cell_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.C5.cells_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.C5.eHi_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.C5.eLo_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.C5.numC5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.Cfg.G_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.Cfg.H_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.Cfg.J_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.Cfg.J_le_numbers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.Cfg.J_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.Cfg.Pdiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.Cfg.exists_del_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.Cfg.harm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.Cfg.inside_e' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.Cfg.lambda_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.Cfg.out7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.Cfg.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.Cfg.weight_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.Cube.first_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.Cube.numC2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.Dbl_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.K_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.MR_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.PSD.cs_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.Pk_tr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.QF_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.Raw.K7_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.Raw.Psi_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.Raw.Ups_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.Raw.cfg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.Raw.dblQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.Raw.eps_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.Raw.epsm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.Raw.lam_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.Raw.mu_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.Raw.numbers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.Raw.qk_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.Raw.supQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.Sup_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.Sz_Gamma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.Sz_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.TT1_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.TT2_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.TT_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.TT_ge_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.TT_ge_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.TT_lower'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.TT_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.V3_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.V3_le'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.V4_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.V5_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.V_huge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.V_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.V_mid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.V_of_cov' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.Vk_le_vb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.Vk_tan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.balance_of_bestHub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.bk_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.bk_le_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.bk_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.cI_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.cellC_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.cost_eq_Phi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.cov_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.cubeRule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.delta_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.dist_dev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.double'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.e1_0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.e1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.e1_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.e1_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.e2_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.e2_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.e2_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.e_le_psi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.e_mul_N' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.eqN' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.err1_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.exists_bestHub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.exp_tr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.gain_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.gain_out' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.gain_sst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.gamma_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.gamma_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.gamma_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.glue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.hub_condition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.i0_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.i1_20' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.i2_18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.i3_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.l_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.mG_ser' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.mainTheorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.mainTheorem_of_atZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.mainTheorem_of_mirror' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.mainTheorem_of_ringReduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.mainTheorem_of_ringReduction'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.mainTheorem_of_section5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.max185' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.mc_FF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.mean_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.mom_q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.moments_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.moments_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.mubar_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.noFixedRule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.numEm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.numEps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.numL7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.numLam' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.numMaj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.numR0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.numRN' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.om_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.pU_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.pairineq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.pairineq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.psi_subadd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.re_Sz_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.repeated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.ringReduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.runC_cov' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.run_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.section5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.section5_of_num' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.ser1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.ser2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.ser3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.ser4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.ser_G' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.starSteinerRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.sumL1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.sumV1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.t0' depends on axioms: [propext]
+'Hub.t1' depends on axioms: [propext]
+'Hub.t2' depends on axioms: [propext]
+'Hub.t3' depends on axioms: [propext]
+'Hub.tail_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.tkPos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.trig' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.ust_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hub.window_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'some_site_is_cheap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'star_steiner_ratio_of_the_plane' depends on axioms: [propext, Classical.choice, Quot.sound]

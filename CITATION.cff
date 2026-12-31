@@ -6,8 +6,8 @@ authors:
   - family-names: Cheng
     given-names: Quan
     email: ivin.chengquan@gmail.com
-version: 1.0.0
-date-released: 2026-12-31
+version: 1.1.0
+date-released: 2027-01-01
 preferred-citation:
   type: unpublished
   title: "The star Steiner ratio of the plane is 4/pi"

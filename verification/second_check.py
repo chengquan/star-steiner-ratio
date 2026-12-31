@@ -92,7 +92,7 @@ if 'd' in parts:
     sup=lambda f,r,m:small([f+r+m*om,ex*(f+r)])*S; dbl=lambda f,r,m:small([f+r+m*(2*om+om**2),ex*ex*(f+r)])*S*S
     q2=(mom[1]+om)*S; dm=iv.exp(E0/2)*sA/2*ex*S; mb=1-dm; es=small([iv.mpf(max((iv.exp(E0/2)/mb-1).b,(1-iv.exp(-E0/2)/(1+dm)).b))]); hs=1/(1-es)
     mm=iv.exp(E0)*ex*S*A/4/mb**2; rB=iv.sqrt(2*mm); z0=1+(es*hs)**2; H0=4*(1+es)/C; b_,X,EP=R(beta),R(x),R(ep); kap=1/iv.sin(R(uu)); y0=2*(1+EP); assert (y0-2*kap).a>0
-    pc=[l.split() for l in open('poisson_certificate.txt')]; need=[2*es*hs,2*R(tm)*hs,2*R(ts)*hs,4*es*hs]; mj=[]; kl=F(int(float(kap.a)*10**12),10**12); assert R(kl).b<=kap.b
+    pc=[l.split() for l in open('poisson_certificate.txt')]; need=[2*es*hs,2*R(tm)*hs,2*R(ts)*hs,4*es*hs]; mj=[]; kl=F(int(float(kap.a)*10**12),10**12); assert R(kl).b<=kap.a
     for i,nd in enumerate(need):
         D=F(pc[3*i][0]); assert R(D).a>=nd.b; a0=F(pc[3*i][1]); r=[1-F(z) for z in pc[3*i+1]]; w=[F(z) for z in pc[3*i+2]]
         N=[F(0)]+[F(round(float(D)*3e-3*(1.0015**j)*1e9),10**9) for j in range(20000) if float(D)*3e-3*1.0015**j<2]+[F(2)]
@@ -107,7 +107,7 @@ if 'd' in parts:
     Y=iv.sqrt(dbl((4*ph-4*kap*A1+kap**2*A2)/pi,rho*(8*kap+4*ph*kap*(kap+1))/pi,4)+em*sup(4*(2*ph-kap*A1)/pi,rho*(16*kap+4*kap*ph)/pi,8)+4*em*EP)
     J=(dbl((4*ph-(2*kap+2*d1)*A1+kap*d1*A2)/pi,rho*(8*kap+2*ph*(2*kap*d1+kap+d1))/pi,4)+2*em*sup(2-d1*C,d1*errd,2))/C**2
     n=24; Q=[iv.mpf(1)]+[(z+om)*S for z in mom[:2*n]]; v=[mpf(1)/j**mpf('1.2') for j in range(2,n+1)]
-    for _ in range(60): v=[sum(mpf((iv.sqrt(d(j)*d(k))*(Q[abs(j-k)]+Q[j+k])/2).b)*v[k-2] for k in range(2,n+1)) for j in range(2,n+1)] if _<3 else v
+    for _ in range(3): v=[sum(mpf((iv.sqrt(d(j)*d(k))*(Q[abs(j-k)]+Q[j+k])/2).b)*v[k-2] for k in range(2,n+1)) for j in range(2,n+1)]
     lam=iv.mpf(max((sum(iv.sqrt(d(j)*d(k))*(Q[abs(j-k)]+Q[j+k])/2*v[k-2] for k in range(2,n+1))/v[j-2]).b for j in range(2,n+1)))+4/pi/(2*n+1)
     rq=iv.sqrt(1+q2); cG=-1+X+z0*J; cB=-C/2-b_*C/2+(b_-1)*d1*(1+q2)/4+z0*d1/C*rq*Y+b_**2*lam/(8*X)+z0*kap+(b_+2)*d1*rB
     s=iv.exp(-E0)/mb**2; gain=C-E(-iv.log(s)); CC=2*(1+es)*hs+(s+(1+es)**2)*hs**2+C

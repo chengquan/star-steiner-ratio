@@ -297,7 +297,8 @@ lemma re_inv_aux (L w : ℝ) (n : ℕ) (s : ℝ) (hs : s = 1 ∨ s = -1) :
 theorem TT_eq {k : ℕ} (hk : 1 ≤ k) {p w : ℝ} (h1 : NP (z1 k p w)) (h2 : NP (z2 k p w)) :
     TT k p w = 1 / π * (Sz (z1 k p w) * Sz (z2 k p w)).re := by
   have huv : z1 k p w + z2 k p w = (k : ℂ) - 1 / 2 := by
-    apply Complex.ext <;> simp [z1, z2] <;> ring
+    apply Complex.ext <;> simp [z1, z2]
+    ring
   have h := Sz_mul hk h1 h2 huv
   have hs : Summable fun n : ℕ => ((-2 * an n * an (n + k) : ℝ) : ℂ)
       * (1 / (z1 k p w + n) + 1 / (z2 k p w + n)) := by

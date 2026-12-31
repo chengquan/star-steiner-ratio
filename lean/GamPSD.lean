@@ -23,7 +23,7 @@ structure HasTr (K T : ℝ → ℝ) : Prop where
 lemma mul_bdd {T f : ℝ → ℝ} (h : Integrable T) (hf : Continuous f) (c : ℝ) (hc : ∀ x, ‖f x‖ ≤ c)  :
     Integrable fun w => T w * f w :=
   (h.bdd_mul' (f := f) hf.aestronglyMeasurable (Eventually.of_forall hc)).congr
-    (Eventually.of_forall fun x => mul_comm _ _)
+    (Eventually.of_forall fun _ => mul_comm _ _)
 
 lemma cos_int {T : ℝ → ℝ} (h : Integrable T) (t : ℝ) : Integrable fun w => T w * Real.cos (w * t) := by
   refine mul_bdd h (by fun_prop) 1 fun w => ?_

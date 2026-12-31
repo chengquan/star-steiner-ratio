@@ -29,9 +29,17 @@ def ValidBound (c : ℝ) : Prop :=
 theorem Hub.starSteinerRatio : IsLeast {c : ℝ | ValidBound c} (4 / Real.pi)
 ```
 
-The proof contains all numerical inequalities that it needs; it does not use the Python programs. There is no `sorry` and no `native_decide`. `#print axioms` gives, for both theorems, `propext`, `Classical.choice` and `Quot.sound`, the standard axioms of Lean.
+`Audit.lean` states both once more in Mathlib's Euclidean plane, `EuclideanSpace ℝ (Fin 2)`, with nothing but Mathlib in the statements. To see what is proved, it is enough to read this file.
 
-**Not formalised:** Theorem 2 (the rule with the cube), Theorem 3 (no fixed rule reaches 4/π) and Corollary 4 (matchings).
+## The other results of the paper
+
+- **Theorem 2** (the rule with the cube), in `Cube.lean`: `Hub.cubeRule`.
+- **Theorem 3** (no fixed rule reaches 4/π), in `NoRule.lean`: `theorem Hub.noFixedRule (f : ℝ → ℝ) (hf : ∀ r, 0 < r → 0 < f r) : ¬ RuleBound f (4 / Real.pi)`.
+- **Corollary 4** (matchings), in `Matching.lean`: `Hub.matching`. It uses Theorem 1 of Fekete and Meijer, *On minimum stars and maximum matchings* (2000), which is not proved here. That theorem is the explicit hypothesis `Hub.FeketeMeijer`.
+
+## What is assumed
+
+The proof contains all numerical inequalities that it needs; it does not use the Python programs. There is no `sorry` and no `native_decide`. `#print axioms` gives, for all these theorems, `propext`, `Classical.choice` and `Quot.sound`, the standard axioms of Lean.
 
 ## Files
 
@@ -51,18 +59,27 @@ The proof contains all numerical inequalities that it needs; it does not use the
 | `TailA`, `Tails`, `SumA` to `SumD`, `SumR0` to `SumR3`, `Sums` | the error sums, with closed bounds for their tails | Sections 5.3 and 8.1 |
 | `Maj`, `NumLamP`, `NumLast` | the four majorants, the bound for the 23 x 23 matrix, the table of numbers | Sections 7.2 and 8 |
 | `Conclusion`, `Final`, `MainThm` | the contradiction and the assembly | Section 8 |
-| `Sharp` | regular polygons: 4/π cannot be lowered; the ratio is 4/π | Section 1.1 |
+| `Sharp`, `Audit` | regular polygons: 4/π cannot be lowered; the ratio is 4/π | Section 1.1 |
+| `CubePhase`, `CubeC1`, `CubeC2`, `Cube` | Theorem 2 with the inequalities (11) and (12) | Section 4 |
+| `NoRule` | Theorem 3, with two regular polygons and a telescoping sum | Section 9 |
+| `Matching` | points with repetitions; Corollary 4 from the theorem of Fekete and Meijer | Section 1.2 |
 
-`Main5` is an intermediate step (the theorem with the numerical inequalities as hypotheses) and is not needed for `MainThm`.
+Table 6 of the paper lists the Lean name of each lemma and equation. Comments in the files use the LaTeX labels of the paper, for example `eq:single` for (19).
 
 ## Check the proof
 
-Versions: Lean 4.15.0 and Mathlib v4.15.0.
+Versions: Lean 4.15.0 and Mathlib v4.15.0; `lake-manifest.json` fixes the revisions of all packages.
 
 ```
 cd lean
 lake exe cache get
-lake build
+bash build_low_memory.sh
 ```
 
-`MainThm` and `Sharp` print the axioms. The files were checked in the order of their imports, one at a time, from an empty output folder with these two versions; this takes about two hours on a desktop computer. `lake build` checks several files at once and needs correspondingly more memory (a single file needs up to about 6 GB).
+The script builds one file after the other, in the order of the imports. One file needs up to about 6 GB of memory, and the whole run takes about two hours on a desktop computer. It can be stopped and started again. With plenty of memory use `lake build` instead: it checks several files at once and is faster, but it can need several times as much memory.
+
+There are no warnings. The files with the main results print the axioms that they use.
+
+## Second check with lean4checker
+
+[lean4checker](https://github.com/leanprover/lean4checker) (version v4.15.0) reads the compiled files and passes every declaration to the kernel of Lean once more. It finds declarations that were put into the environment without a check. All files pass; the output is in [`logs/lean4checker.log`](logs/lean4checker.log), and the output of the build in [`logs/build.log`](logs/build.log).

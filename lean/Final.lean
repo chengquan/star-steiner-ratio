@@ -13,7 +13,7 @@ namespace Hub
 
 /-- Table tab:num, `ε_Y`: the right side of eq:epsmax (prove.py D, `epsmax` = 0.382967) -/
 def NumEps : Prop := epsmax ≤ 0.3830
-/-- the right side of eq:epsmean (prove.py D, `em` = 0.0931424; printed in the paper: 0.0932) -/
+/-- the right side of eq:epsmean (prove.py D, `em` = 0.0931424; printed in the paper: 0.09315) -/
 def NumEm : Prop := epsm ≤ 0.09315
 /-- Table tab:num, loss of item (vii), with `Υ = 1.0086` (prove.py D, `oeta` = 0.00174592) -/
 def NumL7 : Prop :=

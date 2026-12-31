@@ -640,7 +640,7 @@ By~\eqref{eq:e} and Lemma~\ref{lem:weights}, and since $\varphi(|\Delta|)\le\var
 \[
  A_0+\sum_jw_j\,\frac{1-r_j^2}{(1-r_j)^2+r_jN^2},\qquad w_j\ge0,\ 0<r_j<1 .
 \]
-The fractions are Poisson kernels with the Fourier coefficients $2r_j^k$, so all coefficients of a majorant with $k\ge1$ are positive. The numbers $A_0,w_j,r_j$ are part of the certificate. Both the function and its majorant decrease in $N\in[0,2]$. So it is enough to compare the value of the function at one grid point with the value of the majorant at the next. For the upper bound $f_{\max}$ the value $y_0$ is used, which bounds the function itself.
+The fractions are Poisson kernels with the Fourier coefficients $2r_j^k$, so all coefficients of a majorant with $k\ge1$ are positive. The numbers $A_0,w_j,r_j$ are part of the certificate. Both the function and its majorant decrease in $N\in[0,2]$. So it is enough to compare the value of the function at one grid point with the value of the majorant at the next. For the upper bound $f_{\max}$ the value $y_0=2.84$ is used, although the majorants are slightly larger at $N=0$, where they lie between $2.8400$ and $2.8408$. This is correct, because the two estimates are made one after the other. In~\eqref{eq:Sup} the error $\int f\,(1_{\mathcal S}\rho^{-M}-1)\dd\xi\le\omega f_{\max}$ from the change of the density is estimated for the function $f$ itself, for which $0\le f\le y_0$. Only then the main term $\int f\dd\xi$ is replaced by the larger integral of the majorant. The same holds for~\eqref{eq:Dbl}.
 
 \emph{The numbers $\Upsilon$ and $\Psi$.} Let $y^0=\max\{0,2-\kappa N\}$. Then $y_{XY}\le y^0+2\eps_{XY}$, and
 \begin{align*}
@@ -685,7 +685,7 @@ As $J\ge0$ by~\eqref{eq:J}, $G=U=q(\mathcal O)=0$. So $\mathcal O$ is empty and 
 \section{No fixed rule reaches \texorpdfstring{$4/\pi$}{4/pi}}\label{sec:norule}
 
 \begin{proof}[Proof of Theorem~\ref{thm:norule}]
-Suppose that for some $f>0$ the mean cost is at most $cR$ for all sets. Take two regular $n$-gons around $0$ with the radii $r>s$ and the total weights $1-\nu$ and $\nu$, where $0<\nu<1$. The best hub is $0$. Let $n\to\infty$. The mean distance from a point at radius $r$ to the circle of radius $s$, or the other way round, is $E_{rs}=r\,E(s/r)$, and $R\to(1-\nu)r+\nu s$. In the limit the assumption becomes
+Suppose that for some $f>0$ the mean cost is at most $cR$ for all sets. Take two regular $n$-gons around $0$ with the radii $r>s$ and the total weights $1-\nu$ and $\nu$, where $0<\nu<1$. The best hub is $0$: for every $n\ge2$ the unit vectors towards the corners of a regular $n$-gon around $0$ add up to $0$, so $\sum_im_ip_i/|p_i|=0$, and the convex function $C$ has its minimum at $0$. Let $n\to\infty$. The mean distance from a point at radius $r$ to the circle of radius $s$, or the other way round, is $E_{rs}=r\,E(s/r)$, and $R=(1-\nu)r+\nu s$ for every $n\ge2$. In the limit the assumption becomes
 \begin{multline*}
  (1-\nu)f(r)\bigl[(1-\nu)cr+\nu E_{rs}\bigr]+\nu f(s)\bigl[(1-\nu)E_{rs}+\nu cs\bigr]\\
  \le c\bigl[(1-\nu)r+\nu s\bigr]\bigl[(1-\nu)f(r)+\nu f(s)\bigr],
@@ -694,7 +694,7 @@ which is the same as $f(r)(E_{rs}-cs)\le f(s)(cr-E_{rs})$. Since $E_{rs}$ is the
 \[
  E_{rs}=\frac2\pi(r+s)\,\mathbf E\bigl(\sqrt{1-v^2}\bigr),\quad v=\frac{r-s}{r+s},\qquad \mathbf E\bigl(\sqrt{1-v^2}\bigr)=1+\frac{v^2}2\Bigl(\ln\frac4v-\frac12\Bigr)+O\Bigl(v^4\ln\frac1v\Bigr).
 \]
-For $s=r(1-x)$ with $x\to0$ this gives $E_{rs}=\frac c2(r+s)+\frac{cr}8x^2\ln\frac1x\,(1+o(1))$, where $o(1)$ depends only on $x$. Hence $cr-E_{rs}>0$ for small $x$, and
+The expansion is the beginning of the series~\cite[(19.12.2)]{DLMF}. For $s=r(1-x)$ with $x\to0$ this gives $E_{rs}=\frac c2(r+s)+\frac{cr}8x^2\ln\frac1x\,(1+o(1))$, where $o(1)$ depends only on $x$. Hence $cr-E_{rs}>0$ for small $x$, and
 \[
  \frac{f(s)}{f(r)}\ge\frac{E_{rs}-cs}{cr-E_{rs}}\ge1+\frac x4\ln\frac1x\qquad(0<x<x_0)
 \]
@@ -749,7 +749,16 @@ four majorants & $0\le N\le2$ & 6,000 cells each & 6,412 to 8,476 cells\\
 \end{verbatim}
 The first two runs take about one minute each, the third a few seconds. The programs stop with an error at the first comparison that fails. They end with the lines \texttt{ALL REQUESTED PARTS PROVED}, \texttt{SECOND CHECK PASSED} and \texttt{INTEGER CHECK PASSED}.
 
-\emph{Formal proof.} Theorem~\ref{thm:main} is also proved completely in the proof assistant Lean~4~\cite{Lean} with its library Mathlib~\cite{Mathlib}. The formal proof covers the whole argument, from the inversion to the final contradiction, together with all numerical inequalities that this argument uses; it does not rely on the three programs. The last theorem, \texttt{Hub.mainTheorem}, has no hypothesis. It says that for $n\ge2$ distinct points in the plane, positive weights and every point $o$, some site costs less than $\frac4\pi$ times the cost of $o$. The theorem \texttt{Hub.starSteinerRatio} adds the regular polygons of~\eqref{eq:ngon}: $\frac4\pi$ is the least constant that is valid for all sets. The proofs use only the three standard axioms of Lean, and no compiled code is trusted. They follow this paper, except where another way was easier to formalise. For example, Lemma~\ref{lem:gamma} is proved with partial fractions instead of a contour integral, and the sums up to $n_0$ are replaced by shorter sums and closed bounds for the tails. Theorems~\ref{thm:cube} and~\ref{thm:norule} and Corollary~\ref{cor:match} are not formalised.
+\emph{Formal proof.} Theorem~\ref{thm:main} is also proved completely in the proof assistant Lean~4~\cite{Lean} with its library Mathlib~\cite{Mathlib}. The formal proof covers the whole argument, from the inversion to the final contradiction, together with all numerical inequalities that this argument uses; it does not rely on the three programs. The last theorem, \texttt{Hub.mainTheorem}, has no hypothesis. It says that for $n\ge2$ distinct points in the plane, positive weights and every point $o$, some site costs less than $\frac4\pi$ times the cost of $o$. The theorem \texttt{Hub.starSteinerRatio} adds the regular polygons of~\eqref{eq:ngon}: $\frac4\pi$ is the least constant that is valid for all sets. Theorems~\ref{thm:cube} and~\ref{thm:norule} are formalised as \texttt{Hub.cubeRule} and \texttt{Hub.noFixedRule}. Corollary~\ref{cor:match} is proved from Theorem~\ref{thm:main}, with the inequality $R\le\frac2{\sqrt3}L_{\mathrm M}$ of Fekete and Meijer~\cite[Theorem~1]{FM00} as an explicit hypothesis. The proofs use only the three standard axioms of Lean, and no compiled code is trusted. Table~\ref{tab:lean} in Appendix~\ref{app:lean} shows where each step is.
+
+The formal proofs follow this paper, except where another way was easier to formalise. In some places this way is also simpler:
+\begin{itemize}
+\item The closed form of $T_k$ in Lemma~\ref{lem:gamma} comes from Euler's Beta integral and partial fractions instead of a contour integral.
+\item Lemma~\ref{lem:size}(a) holds with $|z+1|^{-1/2}$ for all $z\ne0$ with $\RR z>-1$. This follows from the Phragm\'en--Lindel\"of principle.
+\item Inequality~\eqref{eq:C4} needs no computer: $T_k(w)>0$ for all $k\ge3$ and $w>0$ is reduced to the sign of a few polynomials in one variable. Each of them has positive coefficients after a change of the basis (Bernstein form).
+\item The sums up to $n_0$ are replaced by shorter sums and closed bounds for the tails.
+\item Theorem~\ref{thm:norule} is proved with two regular $n$-gons with equal weights and a telescoping sum instead of the elliptic integral.
+\end{itemize}
 
 \emph{How narrow are the inequalities?} In~\eqref{eq:C5} the left side exceeds the right side by at least $3.88\cdot10^{-9}$ at all ends of the cells of the third program, about a quarter of the allowance $\eps_0$. The least values of the curves in Figure~\ref{fig:ineq} (left) are about $0.028$ for $g=2$ and $0.0195$ and $0.0093$ for $g=3.8$ with $k=1$ and $k=2$; these three are plain numerical values. The allowance could be larger: Sections~\ref{sec:ring} to~\ref{sec:end} still work if $\eps_0$ and $A$ are both multiplied by $1.4$, but not if they are multiplied by $1.6$. The program \texttt{how\_large\_eps.py} of the supplement gives these numbers. On nine explicit thin rings with $1500$ to $1600$ sites the quotient $J/(G+U)$ was between $-5.01$ and $-1.02$, so the estimates in Section~\ref{sec:weights} are generous. The certificate was found by linear programming. This search is not part of the proof and not in the supplement.
 
@@ -800,6 +809,51 @@ $1.224$ & $-1.1855901$ & $-1.7529269$ & $111.227$ & $0.0098281$ & $-0.0468519$\\
 $2.021$ & $0.5015066$ & $1.0566718$ & $183.568$ & $-0.0077903$ & $0.0419361$\\
 $3.335$ & $-0.023229$ & $-0.5559881$ & $302.959$ & $0.0039806$ & $-0.0245658$\\
 $5.504$ & $-0.1186348$ & $0.2853276$ & $500.0$ & $-0.0016705$ & $0.0065717$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{The formal proof}\label{app:lean}
+Table~\ref{tab:lean} connects the paper with the Lean files. All names are in the namespace \texttt{Hub} or in one inside it. The file \texttt{Audit} states the result once more in Mathlib's Euclidean plane \texttt{EuclideanSpace $\mathbb R$ (Fin 2)}.
+\begin{table}[ht]
+\caption{Where the statements of the paper are in the Lean files.}\label{tab:lean}
+\footnotesize
+\begin{tabular}{@{}lll@{}}
+\toprule
+paper & Lean & file\\
+\midrule
+Theorem~\ref{thm:main} & \texttt{mainTheorem} & \texttt{MainThm}\\
+the ratio is $4/\pi$, with~\eqref{eq:ngon} & \texttt{starSteinerRatio} & \texttt{Sharp}\\
+the same in the Euclidean plane & \texttt{star\_steiner\_ratio\_of\_the\_plane} & \texttt{Audit}\\
+Theorem~\ref{thm:cube}, with~\eqref{eq:C1}, \eqref{eq:C2} & \texttt{cubeRule}, \texttt{first\_nonneg}, \texttt{numC2} & \texttt{Cube}, \texttt{CubeC1}, \texttt{CubeC2}\\
+Theorem~\ref{thm:norule} & \texttt{noFixedRule} & \texttt{NoRule}\\
+Corollary~\ref{cor:match}, from~\cite[Theorem~1]{FM00} & \texttt{matching} & \texttt{Matching}\\
+\midrule
+best hub, \eqref{eq:grad} & \texttt{exists\_bestHub}, \texttt{balance\_of\_bestHub} & \texttt{Statement}\\
+\eqref{eq:delta}, \eqref{eq:hub} & \texttt{delta}, \texttt{hub\_condition} & \texttt{Inversion}\\
+\eqref{eq:series}, \eqref{eq:N} & \texttt{series}, \texttt{eqN} & \texttt{Series}, \texttt{Fourier}\\
+Lemma~\ref{lem:gamma} & \texttt{TT\_eq}, \texttt{gamma\_lt}, \texttt{gamma\_eq}, \texttt{gamma\_gt} & \texttt{GamCauchy}, \texttt{GamTrans}\\
+Lemma~\ref{lem:size} & \texttt{Sz\_lower}, \texttt{re\_Sz\_mul}, \texttt{TT\_lower'} & \texttt{GamSize}, \texttt{GamPhase}, \texttt{GamLower}\\
+\midrule
+\eqref{eq:C3}, \eqref{eq:C5} & \texttt{numC3}, \texttt{numC5} & \texttt{NumC3Main}, \texttt{NumC5Main}\\
+\eqref{eq:C4}, for all $k\ge3$ & \texttt{TT\_pos} & \texttt{GamLower}\\
+\eqref{eq:energy}, \eqref{eq:spread}, \eqref{eq:moments} & \texttt{energy}, \texttt{section5} & \texttt{Sec5}, \texttt{Sec5Final}\\
+upper bounds for $V_1,\dots,V_{60}$ & \texttt{Vk\_le\_vb} & \texttt{VTab}\\
+\eqref{eq:single}, \eqref{eq:double} & \texttt{single}, \texttt{double} & \texttt{Averages}\\
+\midrule
+\eqref{eq:Sup}, \eqref{eq:Dbl} & \texttt{Sup\_le}, \texttt{Dbl\_le} & \texttt{Split}\\
+\eqref{eq:bk}, Lemma~\ref{lem:outer}, \eqref{eq:C6} & \texttt{bk\_le}, \texttt{outer}, \texttt{gain\_out} & \texttt{Series}, \texttt{Config}, \texttt{Const}\\
+\midrule
+Lemma~\ref{lem:weights}, \eqref{eq:Pdiff} & \texttt{abs\_h\_le}, \texttt{weight\_le}, \texttt{W\_pos}, \texttt{Pdiff} & \texttt{Inside}\\
+Lemma~\ref{lem:pairineq} & \texttt{pairineq}, \texttt{pairineq\_zero} & \texttt{Weights}\\
+\eqref{eq:p1}, \eqref{eq:harm} & \texttt{s1\_eq}, \texttt{harm} & \texttt{Inside}\\
+the bound $\Lambda$ & \texttt{lam\_le} & \texttt{Lambda}\\
+$J\le c_GG+c_UU+\dots$, \eqref{eq:cG}, \eqref{eq:cU} & \texttt{J\_le} & \texttt{Outside}\\
+\midrule
+the four majorants & \texttt{numMaj} & \texttt{Maj}\\
+\eqref{eq:epsmax}, \eqref{eq:epsmean} & \texttt{eps\_le}, \texttt{epsm\_le} & \texttt{Bounds}\\
+$\Upsilon$, $\Psi$ in Table~\ref{tab:num} & \texttt{Ups\_le}, \texttt{Psi\_le} & \texttt{YPsi}\\
+the last contradiction & \texttt{exists\_del\_neg} & \texttt{Conclusion}\\
 \bottomrule
 \end{tabular}
 \end{table}
