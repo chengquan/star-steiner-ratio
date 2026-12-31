@@ -6,7 +6,7 @@
 \usepackage[hidelinks]{hyperref}
 \newcommand{\AuthorNames}{Quan Cheng}
 \newcommand{\AuthorAddresses}{Independent researcher}
-\newcommand{\AIText}{AI tools (Claude, Anthropic) were used to find the results of this paper, to develop the proofs, to write and run the programs, and to draft the text. The author takes full responsibility for the content.}
+\newcommand{\AIText}{AI tools (Claude, Anthropic) were used to find the results of this paper, to develop the proofs, to write and run the programs, to write the formal proof in Lean, and to draft the text. The author takes full responsibility for the content.}
 \newcommand{\PDFAuthors}{Quan Cheng}
 \hypersetup{pdftitle={The star Steiner ratio of the plane is 4/pi},pdfauthor={\PDFAuthors}}
 \newcommand{\doi}[1]{\href{https://doi.org/\detokenize{#1}}{doi:#1}}
@@ -46,7 +46,7 @@
 
 \begin{document}
 \begin{abstract}
-Finitely many weighted sites in the plane are joined to one hub, and the cost of the hub is the weighted sum of its distances to the sites. How much more expensive can the best site be than the best hub in the plane? This paper proves that some site always costs less than $4/\pi=1.2732\ldots$ times the optimum. The constant is the limit for sites spread evenly on a circle, so it cannot be lowered. This settles a conjecture of Fekete and Meijer from 2000, who proved the bound $\sqrt2$. A stronger conjecture on the exact value for each number $n$ of sites stays open for $n\ge4$. If the optimal hub is not a site and a site is drawn with probability proportional to its weight divided by the cube of its distance from this hub, the mean cost is at most $1.2733$ times the optimum. No rule with a fixed function of the distance reaches $4/\pi$ for all sets. The proof uses an inversion, positive definite functions, and, for sites close to a circle, weights that depend on the neighbours of a site. It is computer-assisted: finitely many explicit numerical inequalities are verified with rigorous error bounds by separate programs.
+Finitely many weighted sites in the plane are joined to one hub, and the cost of the hub is the weighted sum of its distances to the sites. How much more expensive can the best site be than the best hub in the plane? This paper proves that some site always costs less than $4/\pi=1.2732\ldots$ times the optimum. The constant is the limit for sites spread evenly on a circle, so it cannot be lowered. This settles a conjecture of Fekete and Meijer from 2000, who proved the bound $\sqrt2$. A stronger conjecture on the exact value for each number $n$ of sites stays open for $n\ge4$. If the optimal hub is not a site and a site is drawn with probability proportional to its weight divided by the cube of its distance from this hub, the mean cost is at most $1.2733$ times the optimum. No rule with a fixed function of the distance reaches $4/\pi$ for all sets. The proof uses an inversion, positive definite functions, and, for sites close to a circle, weights that depend on the neighbours of a site. It is computer-assisted: finitely many explicit numerical inequalities are verified with rigorous error bounds by separate programs. The bound $4/\pi$, with all numerical inequalities it needs, is also proved in full in the proof assistant Lean.
 \end{abstract}
 \maketitle
 
@@ -129,7 +129,7 @@ A competition abstract by Jung~\cite{Jung} announces the bound $4/3$, without a 
 
 \emph{Step 4: weights that see the neighbours.} For such rings the cost of a rule based on the distance alone contains a term of the form $u^2\ln(1/u)$ with the wrong sign, where $u$ is the relative width. This term defeats all rules of Theorem~\ref{thm:norule}. It comes from pairs of sites that are close in angle and differ in length. So a site gets more weight if it lies closer to the hub than its neighbours in angle (Figure~\ref{fig:idea}, right). This cancels the bad term. All other terms are quadratic, and they have the right sign.
 
-The one-variable inequalities in Steps 2 to 4 are proved by a computer with rigorous error bounds. Section~\ref{sec:computer} lists them.
+The one-variable inequalities in Steps 2 to 4 are proved by a computer with rigorous error bounds. Section~\ref{sec:computer} lists them. Theorem~\ref{thm:main} also has a complete formal proof in Lean, described at the end of that section.
 
 \section{Inversion and angular waves}\label{sec:prep}
 
@@ -359,7 +359,7 @@ Some site $t'$ has $\int\min((t-t')^2,0.01)\dd\xi(t)\le10\,\eps_0=A$. Scale all 
 \begin{equation}\label{eq:moments}
  |\xi_k|\le\sqrt{V_k\,\mathcal D_k}+\ell_k,\qquad |\xi_k|\le1,
 \end{equation}
-with the following numbers $V_k$, $\ell_k$. Let $\chi$ be a Gaussian window with transform $\widehat\chi$. By the Cauchy--Schwarz inequality,
+with the following numbers $V_k>0$, $\ell_k$; recall that $T_k>0$ for all $k\ge3$. Let $\chi$ be a Gaussian window with transform $\widehat\chi$. By the Cauchy--Schwarz inequality,
 \[
  \Bigl|\int\chi(t)\e^{\ii k\theta}\dd\xi\Bigr|^2\le\mathcal D_k\cdot\frac1{2\pi}\int\frac{|\widehat\chi(w)|^2}{T_k(w)}\dd w\qquad(k\ge3).
 \]
@@ -660,14 +660,14 @@ The first summand bounds the jumps of $f'$ at $0$ and $\pm\phi_0$, and the secon
 \subsection{Numbers}
 Inserting everything, the computation gives the values in Table~\ref{tab:num}.
 \begin{table}[t]
-\caption{The final numbers. Upper bounds are rounded up and lower bounds down. The last line compares the gain in \ref{o1} with the sum of all losses in \ref{o1} to \ref{o4}.}\label{tab:num}
+\caption{The final numbers. Upper bounds are rounded up and lower bounds down, each only at the end; inserting numbers that are already rounded can give slightly weaker values. The last line compares the gain in \ref{o1} with the sum of all losses in \ref{o1} to \ref{o4}.}\label{tab:num}
 \small
 \begin{tabular}{@{}lll@{}}
 \toprule
 quantity & proved & needed\\
 \midrule
 $\eps_Y$ & $\le0.3830$ & $\le0.42$\\
-$\eps_{\mathrm m}$, $\Upsilon$, $\Psi$, $\Lambda$ & $\le0.0932,\ 1.0086,\ 0.5998,\ 0.1111$ & \\
+$\eps_{\mathrm m}$, $\Upsilon$, $\Psi$, $\Lambda$ & $\le0.09315,\ 1.0086,\ 0.5998,\ 0.1111$ & \\
 $c_G$ & $\le-0.0271$ & $<0$\\
 $c_U$ & $\le-0.0288$ & $<0$\\
 $c-E(s_*)$ & $\ge0.01260$ & $>0.00310+0.00141+0.00175+0.00129$\\
@@ -680,11 +680,7 @@ By Table~\ref{tab:num},
 \[
  J\le-0.0271\,G-0.0288\,U-0.005\,q(\mathcal O)\le0 .
 \]
-As $J\ge0$ by~\eqref{eq:J}, $G=U=q(\mathcal O)=0$. So $\mathcal O$ is empty and all mirror points have length $1$. From $G=\sum_{k\ge2}d_k|q_k|^2=0$ it follows that $q_k=\int\e^{\ii k\theta}\dd q=0$ for all $k\ge2$. But the sites have distinct angles $\theta_i$, and by Wiener's theorem
-\[
- \frac1\ell\sum_{k=1}^{\ell}|q_k|^2\longrightarrow\sum_iq_i^2>0\qquad(\ell\to\infty).
-\]
-This is a contradiction. So some site has $\delta<0$, and Theorem~\ref{thm:main} is proved.\qed
+As $J\ge0$ by~\eqref{eq:J}, $G=U=q(\mathcal O)=0$. So $\mathcal O$ is empty and all mirror points have length $1$. From $G=\sum_{k\ge2}d_k|q_k|^2=0$ it follows that $q_k=\int\e^{\ii k\theta}\dd q=0$ for all $k\ge2$. But there are finitely many sites, and the numbers $\e^{\ii\theta_i}$ are distinct. The equations $\sum_iq_i\e^{\ii k\theta_i}=0$ for $n$ consecutive values of $k$ have a Vandermonde determinant that is not $0$, so all $q_i=0$. This is a contradiction. So some site has $\delta<0$, and Theorem~\ref{thm:main} is proved.\qed
 
 \section{No fixed rule reaches \texorpdfstring{$4/\pi$}{4/pi}}\label{sec:norule}
 
@@ -753,6 +749,8 @@ four majorants & $0\le N\le2$ & 6,000 cells each & 6,412 to 8,476 cells\\
 \end{verbatim}
 The first two runs take about one minute each, the third a few seconds. The programs stop with an error at the first comparison that fails. They end with the lines \texttt{ALL REQUESTED PARTS PROVED}, \texttt{SECOND CHECK PASSED} and \texttt{INTEGER CHECK PASSED}.
 
+\emph{Formal proof.} Theorem~\ref{thm:main} is also proved completely in the proof assistant Lean~4~\cite{Lean} with its library Mathlib~\cite{Mathlib}. The formal proof covers the whole argument, from the inversion to the final contradiction, together with all numerical inequalities that this argument uses; it does not rely on the three programs. The last theorem, \texttt{Hub.mainTheorem}, has no hypothesis. It says that for $n\ge2$ distinct points in the plane, positive weights and every point $o$, some site costs less than $\frac4\pi$ times the cost of $o$. The proof uses only the three standard axioms of Lean, and no compiled code is trusted. It follows this paper, except where another way was easier to formalise. For example, Lemma~\ref{lem:gamma} is proved with partial fractions instead of a contour integral, and the sums up to $n_0$ are replaced by shorter sums and closed bounds for the tails. Theorems~\ref{thm:cube} and~\ref{thm:norule}, Corollary~\ref{cor:match} and the limit~\eqref{eq:ngon} are not formalised.
+
 \emph{How narrow are the inequalities?} In~\eqref{eq:C5} the left side exceeds the right side by at least $3.88\cdot10^{-9}$ at all ends of the cells of the third program, about a quarter of the allowance $\eps_0$. The least values of the curves in Figure~\ref{fig:ineq} (left) are about $0.028$ for $g=2$ and $0.0195$ and $0.0093$ for $g=3.8$ with $k=1$ and $k=2$; these three are plain numerical values. The allowance could be larger: Sections~\ref{sec:ring} to~\ref{sec:end} still work if $\eps_0$ and $A$ are both multiplied by $1.4$, but not if they are multiplied by $1.6$. The program \texttt{how\_large\_eps.py} of the supplement gives these numbers. On nine explicit thin rings with $1500$ to $1600$ sites the quotient $J/(G+U)$ was between $-5.01$ and $-1.02$, so the estimates in Section~\ref{sec:weights} are generous. The certificate was found by linear programming. This search is not part of the proof and not in the supplement.
 
 \section{Related work}\label{sec:related}
@@ -777,7 +775,7 @@ The first two runs take about one minute each, the third a few seconds. The prog
 \end{enumerate}
 
 \section*{Supplement}
-The supplement contains the three programs, the interval arithmetic that the first one uses, the two files with the certificate, a program with direct tests on point sets, a program on the size of the allowance, the outputs of all programs, and a description.
+The supplement contains the three programs, the interval arithmetic that the first one uses, the two files with the certificate, a program with direct tests on point sets, a program on the size of the allowance, the outputs of all programs, a description, and the Lean files. Everything is also at \url{https://github.com/chengquan/star-steiner-ratio}.
 
 \section*{Statements and declarations}
 
@@ -785,7 +783,7 @@ The supplement contains the three programs, the interval arithmetic that the fir
 
 \appendix
 \section{The certificate}\label{app:cert}
-Table~\ref{tab:cert} gives the numbers of Section~\ref{sec:thin} as exact decimals. The sum of the last column is exactly $\frac14$. The constants of the four majorants of Section~\ref{sec:averages} are in the supplement.
+Table~\ref{tab:cert} gives the numbers of Section~\ref{sec:thin} as exact decimals. The sum of the numbers $\lambda_j^{\prime}$ is $\lambda=0.2989043$, and the sum of the numbers $\lambda_j^{\prime\prime}$ is $\frac14$, both exactly. The constants of the four majorants of Section~\ref{sec:averages} are in the supplement.
 \begin{table}[ht]
 \caption{The $18$ Gaussian terms: exponents $\gamma_j$ and coefficients $\lambda_j'$ of $F_1$ and $\lambda_j''$ of $F_2$.}\label{tab:cert}
 \small

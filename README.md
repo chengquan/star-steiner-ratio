@@ -46,9 +46,9 @@ They must end with `ALL REQUESTED PARTS PROVED`, `SECOND CHECK PASSED` and `INTE
 
 The paper has not been peer reviewed yet. Please report errors as an issue.
 
-## Lean formalisation (in progress)
+## Lean proof
 
-The folder [`lean/`](lean) contains the Lean 4 formalisation. The main theorem is not yet fully proved in Lean: it is proved from seven numerical inequalities, whose Lean proofs are under way; [`lean/README.md`](lean/README.md) says what is done and what is missing.
+**Theorem 1 is proved completely in Lean 4**, with all numerical inequalities it needs and without the Python programs: see `Hub.mainTheorem` in [`lean/MainThm.lean`](lean/MainThm.lean) and the statement in [`lean/Statement.lean`](lean/Statement.lean). The proof has no `sorry`, no `native_decide`, and uses only the standard axioms of Lean. [`lean/README.md`](lean/README.md) describes the files and says how to check them. Theorems 2 and 3 and Corollary 4 of the paper are not formalised.
 
 ## Building the paper
 
@@ -59,7 +59,7 @@ latexmk -pdf main.tex
 
 ## Use of AI tools
 
-AI tools (Claude, Anthropic) were used to find the results, to develop the proofs, to write and run the programs, and to draft the text. The author takes full responsibility for the content.
+AI tools (Claude, Anthropic) were used to find the results, to develop the proofs, to write and run the programs, to write the formal proof in Lean, and to draft the text. The author takes full responsibility for the content.
 
 ## Licence
 
