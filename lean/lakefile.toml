@@ -3,7 +3,7 @@ defaultTargets = ["StarSteinerRatio"]
 
 [[lean_lib]]
 name = "StarSteinerRatio"
-roots = ["Statement", "Inversion", "Weights", "Ring", "Inside", "Outside", "Conclusion", "Fourier"]
+roots = ["Statement", "Inversion", "Weights", "Ring", "Inside", "Outside", "Conclusion", "Fourier", "Series", "Averages", "Split", "Const", "Config", "Y0", "Bounds", "Lambda", "YSer", "YPsi", "Final", "GamCauchy", "GamSize", "GamPhase", "GamLower", "GamPSD", "GamTrans", "GamMoments", "Sec5Def", "Sec5", "Main5"]
 
 [[require]]
 name = "mathlib"
